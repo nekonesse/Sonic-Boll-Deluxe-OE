@@ -41,6 +41,7 @@ wait frames=2
 lookup frames=2
 lookup speed=0.2
 crouch speed=0.125
+dead frames=2
 walk frames=8
 pose frames=1
 run frames=2
@@ -71,6 +72,7 @@ climbing frames=2
 
 wait loop=1
 lookup loop=2
+dead loop=2
 claw loop=3
 armless loop=2
 crouch loop=2

@@ -104,7 +104,8 @@ lookupcarry frametimes=1,32,1,1
 crouchcarry frametimes=1,32,1,1
 dead frametimes=1.35,8,1.35,1,1,1,1
 jump frametimes=1,1,1,1,1
-fall frametimes=13,1
+fall frametimes=6.5,1
+13,1
 dive frametimes=2,2,2,24,2
 bellyslide frametimes=32,1,1
 

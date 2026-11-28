@@ -509,7 +509,7 @@ case mushroom:
 give_item(owner.id,"mushroom") break;
 case lifemush:
 give_item(owner.id,"1up")
-with (instance_create(x,y-16,scoreeffect)) value=10
+with (instance_create(x,y-16,scoreeffect)) value=10+settings("cog inflives")
 
 break;
 case flower:
@@ -519,6 +519,46 @@ give_item(owner.id,"bfeather") break;
 case starman:
 fuel=660
 give_item(owner.id,"star") break;
+
+case shield:
+give_item(owner.id,"shield") break;
+
+case greendemon:
+with owner {
+sound("item1up")
+if (global.mplay>1 || global.debug || global.lemontest) alarm[7]=120
+die()
+}
+break;
+
+case mushpoison:
+give_item(owner.id,"poison") break;
+
+case mushrotten:
+with owner {
+if (star){
+instance_create(x,y,smoke)
+sound("enemykill")
+give_item(id,"1up")
+} else {instance_create(x,y,rottensmoke) visible=0 give_item(id,"poison")}
+}
+break;
+
+case mushmini:
+give_item(owner.id,"mini") break;
+
+case lifemoon:
+give_item(owner.id,"3up") 
+with (instance_create(x,y-16,scoreeffect)) value=12-settings("cog inflives")
+
+break;
+
+case greenlui:
+give_item(owner.id,"glui") break;
+
+case beetroot:
+give_item(owner.id,"btroot") break;
+
 default:
 instance_create(owner.x+owner.hsp,owner.y,captype)
 }
@@ -604,10 +644,16 @@ if (captype) {
 if (captype=mushroom) ssw_items("mushroom") 
 if (captype=flower) ssw_items("fflower")
 if (captype=feather) ssw_items("bfeather")
-if (captype=lifemush) ssw_items("lifemush")
+if (captype=lifemush || captype=greendemon) ssw_items("lifemush")
 if (captype=starman) ssw_items("star")
 if (captype=starshard) ssw_items("shard")
+if (captype=shield) ssw_items("shield")
 if (captype=mushpoison) ssw_items("mushpoison")
+if (captype=mushmini) ssw_items("mini")
+if (captype=lifemoon) ssw_items("3moon")
+if (captype=greenlui) ssw_items("glui")
+if (captype=beetroot) ssw_items("btroot")
+if (captype=mushrotten) ssw_items("mushrotten")
 }
 
 }

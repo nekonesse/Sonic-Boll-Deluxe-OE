@@ -87,7 +87,7 @@ climbing speed=0.125
 
 dead loop=2
 deadland loop=5
-jump loop=3
+jump loop=2
 fall loop=3
 jumpcarry loop=3
 fallcarry loop=3
