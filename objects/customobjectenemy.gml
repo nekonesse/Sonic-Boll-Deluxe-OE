@@ -15,6 +15,7 @@ drawevent = 0;
 drawguievent = 0;
 triggeredevent = 0;
 myobjdir = "";
+sprite = "";
 __DIDMYCLEANUP = false;
 #define Destroy_0
 /*"/*'/**//* YYD ACTION
@@ -72,6 +73,19 @@ applies_to=self
 if (carryreleaseevent != 0) {
     code_execute(carryreleaseevent)
 }
+#define Other_11
+/*"/*'/**//* YYD ACTION
+lib_id=1
+action_id=603
+applies_to=self
+*/
+x+=owner.carryoffx*owner.xsc
+y+=owner.carryoffy
+if (drawevent != 0) {
+    code_execute(drawevent)
+}
+x-=owner.carryoffx*owner.xsc
+y-=owner.carryoffy
 #define Other_15
 /*"/*'/**//* YYD ACTION
 lib_id=1
@@ -98,6 +112,6 @@ lib_id=1
 action_id=603
 applies_to=self
 */
-if (drawevent != 0) && (active) {
+if (drawevent != 0) && (active) && !(carry) {
     code_execute(drawevent)
 }
