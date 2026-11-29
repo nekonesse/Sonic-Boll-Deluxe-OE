@@ -1,0 +1,2 @@
+COMPILATION ERROR in string to be executedError in code at line 566:   
+com_carry((bkey || xkey), (!spin && !dropkick && !dive && size!=5))   ^at position 2: Unknown function or script: com_carry
