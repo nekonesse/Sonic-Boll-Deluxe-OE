@@ -1108,7 +1108,7 @@ if (coll) {
     
      
         if (type=spiny) {
-            if (!fall && vsp<0 && size!=5) enemyexplode(coll) if (bounce) {bounce=0 fall=0 vsp=-6+3*!akey canstopjump=akey}
+            if (!fall && vsp<0 && size!=5) {enemyexplode(coll) if (bounce) {bounce=0 fall=0 vsp=-6+3*!akey canstopjump=akey}}
             else hurtplayer("enemy") exit
         }
         if (type=spinyegg) {
@@ -1150,7 +1150,7 @@ if (coll) {
         }
         
         if (type=blooper) {
-            if (jump && (!calcfall || !water) && vsp>0 && size!=5) {if (calcfall) enemystomp(coll,5) else {enemyexplode(coll) if (bounce) {bounce=0 fall=0 vsp=-6+3*!akey canstopjump=akey}}
+            if (jump && (!calcfall || !water) && vsp>0 && size!=5) {if (calcfall) enemystomp(coll,5) else {enemyexplode(coll) if (bounce) {bounce=0 fall=0 vsp=-6+3*!akey canstopjump=akey}}}
             else if (size==5 && jump && (!calcfall || !water) && vsp>0) {
                vsp=-3-akey*1.5
                canstopjump=akey
@@ -1177,7 +1177,7 @@ if (coll) {
             if (type=koopa || type=beetle || type=rexbig || object_is_ancestor(type,koopa)) {
                 if (vsp<0) {
                     if (calcfall || size==5) hurtplayer("enemy")
-                    else {enemyexplode(coll)} exit
+                    else {enemyexplode(coll) if (bounce) {bounce=0 fall=0 vsp=-6+3*!akey canstopjump=akey}} exit
                 }
             } else {
                 if (!calcfall && size!=5) {enemyexplode(coll) if (bounce) {bounce=0 fall=0 vsp=-6+3*!akey canstopjump=akey} exit}
