@@ -129,15 +129,32 @@ instance_deactivate_object(button)
 instance_deactivate_object(detector)
 instance_deactivate_object(lightbulb)
 
-with(customobject) if !(dont_deactivate) {instance_deactivate_object(id)}
-with(customobjectenemy) if !(dont_deactivate) {instance_deactivate_object(id)}
-with(customobjectcollider) if !(dont_deactivate) {instance_deactivate_object(id)}
-with(customobjectbarrier) if !(dont_deactivate) {instance_deactivate_object(id)}
-with(customobjectphaser) if !(dont_deactivate) {instance_deactivate_object(id)}
-with(customobjecthittable) if !(dont_deactivate) {instance_deactivate_object(id)}
-with(customobjectmoving) if !(dont_deactivate) {instance_deactivate_object(id)}
-with(customobjectmovingphaser) if !(dont_deactivate) {instance_deactivate_object(id)}
-with(customobjectcarryable) if !(dont_deactivate) {instance_deactivate_object(id)}
+/*
+instance_activate_object(customobject);
+instance_activate_object(customobjectenemy);
+instance_activate_object(customobjectcollider);
+instance_activate_object(customobjectbarrier);
+instance_activate_object(customobjectphaser);
+instance_activate_object(customobjecthittable);
+instance_activate_object(customobjectmoving);
+instance_activate_object(customobjectmovingphaser);
+instance_activate_object(customobjectcarryable);
+list = ds_list_create();
+with(customobject) if !(dont_deactivate) {ds_list_add(list,id)}
+with(customobjectenemy) if !(dont_deactivate) {ds_list_add(list,id)}
+with(customobjectcollider) if !(dont_deactivate) {ds_list_add(list,id)}
+with(customobjectbarrier) if !(dont_deactivate) {ds_list_add(list,id)}
+with(customobjectphaser) if !(dont_deactivate) {ds_list_add(list,id)}
+with(customobjecthittable) if !(dont_deactivate) {ds_list_add(list,id)}
+with(customobjectmoving) if !(dont_deactivate) {ds_list_add(list,id)}
+with(customobjectmovingphaser) if !(dont_deactivate) {ds_list_add(list,id)}
+with(customobjectcarryable) if !(dont_deactivate) {ds_list_add(list,id)}
+i=0;
+repeat(ds_list_size(list)) {
+    instance_deactivate_object(ds_list_find_value(list, i));
+    i+=1;
+}
+ds_list_destroy(list);*/
 
 /*instance_activate_object(orbinautgreen)
 instance_activate_object(orbinautblue)
@@ -145,11 +162,11 @@ instance_activate_object(orbinautred)
 instance_activate_object(orbinautbumper)    */
 
 if object_index=editmanager
-instance_activate_region(view_xview[0],view_yview[0],view_wview[0],view_hview[0],1)
+instance_activate_region(view_xview[0]-80,view_yview[0]-80,view_wview[0]+160,view_hview[0]+160,1)
 else
 for (i=0;i<=global.mplay;i+=1) {
     //instance_activate_region(players[i].x-440,-verybignumber,880,verybignumber*2,1)
-    instance_activate_region(view_xview[i]-80,view_yview[i]-80,view_wview[0]+160,view_hview[0]+160,1)
+    instance_activate_region(view_xview[i]-80,view_yview[i]-80,view_wview[i]+160,view_hview[i]+160,1)
 
     if (players[i].carry) {
         instance_activate_object(players[i].carryid)
