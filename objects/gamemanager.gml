@@ -329,34 +329,54 @@ if !players[view_current].dontdrawdefaulthud && hud_alpha[view_current] > 0.0 {
 
 if !pause && !players[view_current].hudoff_custom {
     with (customobject) {
-        code_execute(drawguievent)
+        if (drawguievent!=0) {
+            code_execute(drawguievent)
+        }
     }
     with (customobjectenemy) {
-        code_execute(drawguievent)
+        if (drawguievent!=0) {
+            code_execute(drawguievent)
+        }
     }
     with (customobjectcollider) {
-        code_execute(drawguievent)
+        if (drawguievent!=0) {
+            code_execute(drawguievent)
+        }
     }
     with (customobjectbarrier) {
-        code_execute(drawguievent)
+        if (drawguievent!=0) {
+            code_execute(drawguievent)
+        }
     }
     with (customobjectphaser) {
-        code_execute(drawguievent)
+        if (drawguievent!=0) {
+            code_execute(drawguievent)
+        }
     }
     with (customobjecthittable) {
-        code_execute(drawguievent)
+        if (drawguievent!=0) {
+            code_execute(drawguievent)
+        }
     }
     with (customobjectmoving) {
-        code_execute(drawguievent)
+        if (drawguievent!=0) {
+            code_execute(drawguievent)
+        }
     }
     with (customobjectmoving) {
-        code_execute(drawguievent)
+        if (drawguievent!=0) {
+            code_execute(drawguievent)
+        }
     }
     with (customobjectmovingphaser) {
-        code_execute(drawguievent)
+        if (drawguievent!=0) {
+            code_execute(drawguievent)
+        }
     }
     with (customobjectcarryable) {
-        code_execute(drawguievent)
+        if (drawguievent!=0) {
+            code_execute(drawguievent)
+        }
     }
 }
 
