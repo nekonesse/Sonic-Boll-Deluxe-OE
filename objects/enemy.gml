@@ -23,6 +23,7 @@ animated=0
 sdir="0"
 carryable = false;
 nostomp = false;
+doesnthurt = false;
 parent_event = noone;
 
 if (object_index!=piranha) {

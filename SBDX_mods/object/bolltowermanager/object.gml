@@ -27,6 +27,7 @@ if !(global.lemontest) || (global.lemonfilename == "") {
 
 wskin=wskin+global.levelfname+'\'
 
+dont_deactivate = true;
 
 //look im desperate
 for (k=0;k<2;k+=1) {
@@ -96,17 +97,6 @@ with instance_create(x,y,scriptblock) {
 gamemanager.sekiro=1
 skindat("hurry",0)
 skindat("hurrytime",-1)
-
-//optimizer
-timer-=1
-if timer<0 {
-	timer=5
-	with customobject{
-		if mytype="topping" || mytype="bigtopping" || (mytype="toppinfollower" && !imfollow) || mytype="entrancedoor"
-		if !inview() instance_deactivate_object(self.id)
-	
-	}
-}
 
 //sync both timers if escape sequence is active
 if global.pizzatime {

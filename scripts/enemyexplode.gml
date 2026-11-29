@@ -7,7 +7,7 @@ with (global.coll) {
     coll=argument[0]
     unfresh=coll.unfresh
     if (!unfresh) enemyc+=1
-    if (name="ashura" && bounce) {bounce=0 fall=0 vsp=-6+3*!akey canstopjump=akey}
+
     if (kek && jump) {if (spinjump) vsp=-3-akey*1.5 else vsp=min(vsp,-2,-vsp)}
 }
 
