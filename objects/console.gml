@@ -99,8 +99,8 @@ if (keyboard_check_pressed(vk_enter) && !off) {
         case "reloadobjects":
         case "relobj":
         case "objrel":
-            if (global.gamemode == "timeattack") && (room==game) {
-                ping("You cannot use this in time attack!")
+            if (room==game) {
+                ping("You cannot use this in game!")
                 sound("systemcodeblockfail")
                 exit;
             }
@@ -111,9 +111,15 @@ if (keyboard_check_pressed(vk_enter) && !off) {
                 event_user(0);
             }
             with(customobjectenemy) {
-                event_user(0);
+                event_user(5);
             }
             with(customobjectcollider) {
+                event_user(0);
+            }
+            with(customobjectbarrier) {
+                event_user(0);
+            }
+            with(customobjectphaser) {
                 event_user(0);
             }
             with(customobjecthittable) {
@@ -121,6 +127,12 @@ if (keyboard_check_pressed(vk_enter) && !off) {
             }
             with(customobjectmoving) {
                 event_user(0);
+            }
+            with(customobjectmovingphaser) {
+                event_user(0);
+            }
+            with(customobjectcarryable) {
+                event_user(5);
             }
         break;
 

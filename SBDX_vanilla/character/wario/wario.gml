@@ -2,7 +2,7 @@
 stand,wait,lookup,pose,crouch,knock,dead,walk,machrun,machbash,brake,machturn,crawl,jump,bonk,bonkbrick,fall,crouchjump,pound,poundland,idleswim,swim,paddle,standcarry,lookupcarry,crouchcarry,walkcarry,jumpcarry,bonkcarry,fallcarry,crouchjumpcarry,crawlcarry,throw,bash,bashjump,bashhit,sliding,rolling,fire,climbing,flagslide,grind,piping,pipingup,sidepiping,doorenter,doorexit
 
 #define soundlist
-bash,bashkill,hit,carry,fire,flipover,jet,pound,roll,throw,machbashstart,machbashloop,machstop,skid
+bash,bashkill,hit,fire,flipover,jet,pound,roll,machbashstart,machbashloop,machstop,skid
 
 #define movelist
 Wario
@@ -42,11 +42,6 @@ if (bash || machbash) {
     draw_sprite_part_ext(sheets[size],0,97+(48*floor(bashefx)),46,47,47,round(x-23.5*xsc),round(y-23.5+dy),xsc,1,$ffffff,1)
 }
 else bashefx=0
-
-//draw_skintext(floor(x),floor(y)-40,hsp)
-//draw_skintext(floor(x),floor(y)-32,brakingmach)
-//draw_skintext(floor(x),floor(y)-24,xsc)
-//draw_skintext(floor(x),floor(y)-16,h)
 
 #define grabbedflagpole
 grabbedflagpole=1
@@ -607,15 +602,8 @@ if (akey) {
     luijump=0
 }
 
-if (bbut && !brakingmach) {
-    if (carry) {
-        updatecarry()
-        if (!down) {throw=16 instance_create(carryid.x,carryid.y,kickpart) sound("enemykick")}
-        with (carryid) event_user(0)
-        carryid=noone
-        carry=0
-    }
-    else if ((!jump || size=3) && !water && !crouch && !bash && !machrun && !machbash) { //I had to add !water because Eth forced swimming wario to always be in the jump state, which caused the annoying sfx
+if (bbut && !brakingmach && !carry) {
+    if ((!jump || size=3) && !water && !crouch && !bash && !machrun && !machbash) { //I had to add !water because Eth forced swimming wario to always be in the jump state, which caused the annoying sfx
         
         bashdir=xsc
         bashtimer=60-30*(!size || size==5)
@@ -874,6 +862,8 @@ if (sprite="stand")
 else if sprite!="wait" waittime=0
 }
 
+com_carry((!carry || (carry && !bbut)), (!spin && !bash && !machbash && !machrun && size!=5))
+
 if (!jump) {
 vsp=0
 if (!star) seqcount=0
@@ -892,22 +882,22 @@ crouch=down
 }
 
 if (underwater()) {
-if (!water) {
-if (abs(vsp)>2) water_splash(1)
-fall=1
-vsp=min(1,vsp/2)
-jumpspd=1
-}
-water=1 wf=0.45 roll=0 brakingmach=0 //machbash=0 machrun=0 machtime=0
-if (carry && carryid) {with (carryid) event_user(0) carryid=noone carry=0}
+	if (!water) {
+		if (abs(vsp)>2) water_splash(1)
+		fall=1
+		vsp=min(1,vsp/2)
+		jumpspd=1
+	}
+	water=1 wf=0.45 roll=0 brakingmach=0 //machbash=0 machrun=0 machtime=0
+	if (carry && carryid) {updatecarry() with (carryid) event_user(0) carryid=noone carry=0}
 } else {
-if (water) {
-water=0
-if (vsp<-1 && !abs(h) && up-down) vsp=min(vsp/2,-4)
-else {vsp=2 y+=1 water=underwater() y-=1}
-if (abs(vsp)>2) water_splash(0)
-}
-wf=1
+	if (water) {
+		water=0
+		if (vsp<-1 && !abs(h) && up-down) vsp=min(vsp/2,-4)
+		else {vsp=2 y+=1 water=underwater() y-=1}
+		if (abs(vsp)>2) water_splash(0)
+	}
+	wf=1
 }
 
 if underwater() {bash=0 machbash=0 slipnslide=0 roll=0}
@@ -1070,11 +1060,7 @@ if (coll) {
             if (coll.type="spiny" && (coll.vspeed-vsp)*coll.ysc<0) {
                 hurtplayer("enemy") exit
             } else if (!coll.kicked || (coll.stop && (coll.owner=id || coll.vspeed>=0))) {
-                if (!carry && !spin && !bash && !machbash && !machrun) {
-                    coll.carry=id coll.owner=id coll.alarm[1]=600 coll.alarm[2]=-1 carryid=coll
-                    playsfx(name+"carry")
-                    carry=1
-                } else { 
+                if !(!carry && !spin && !bash && !machbash && !machrun) {
                     if (coll.stop && !coll.kicked && size!=5) doscore_p(8000)
                     else if size!=5 {seqcount=max(seqcount,2+scorelok1) doscore_p()}
                     if (jump) {
@@ -1156,7 +1142,7 @@ pipe=0
 sprongin=0
 speed=0
 if (skidding) {soundstop(name+"skid") skidding=0}
-if (carry && carryid) {with (carryid) event_user(0) carryid=noone carry=0}
+if (carry && carryid) {updatecarry() with (carryid) event_user(0) carryid=noone carry=0}
 
 energy=0
 braking=0

@@ -340,6 +340,7 @@
 			|hititembox
 			|com_item
 			|vine_climbing
+			|com_carry
 		+mask work
 			|mask_set
 			|mask_reset

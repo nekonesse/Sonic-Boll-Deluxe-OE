@@ -35,9 +35,13 @@ else if object == 5 {i=instance_create(x+8,y+8,cork)}
 else if object == 6 {i=instance_create(x,y,stone)}
 with(i) {
     createcode=other.ccode
-    if object_index!=cork
-    event_user(0);
-    else event_user(2);
+    if (object_index==cork) {
+        event_user(2);
+    } else if (object_index==enemydummy) {
+        event_user(5);
+    } else {
+        event_user(0);
+    }
 }
 #define Other_14
 /*"/*'/**//* YYD ACTION

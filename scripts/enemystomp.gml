@@ -9,7 +9,6 @@ with (global.coll) {
     canstopjump=akey
     if (!unfresh) enemyc+=1
     if (!global.enemblood || argument[0].object_index=koopa || object_is_ancestor(argument[0].object_index,koopa) || argument[0].object_index=beetle) sound("enemystomp") else sound("systemhit")
-
 }
 
 with (argument[0]) {
@@ -71,10 +70,15 @@ with (argument[0]) {
         with (instance_create(x,y+4,deadkid)) {del=1 a=1 name="kid"}
     }
 
-    with(parent_event) event_user(1);
+    if (object_index=lakitu) {
+        with(parent_event) event_user(1);
 
-    if (object_index=lakitu) {respawned=1 y=-verybignumber alarm[0]=960}
-    else if !did_you_think_killing_me_would_kill_me {//scoring
+        respawned=1
+        y=-verybignumber
+        alarm[0]=960
+    } else if !did_you_think_killing_me_would_kill_me && !nostomp {//scoring
+        with(parent_event) event_user(1);
+
         with player {
             if (argument_count=2)
                 doscore_p(scoresequence(argument[1]))

@@ -1,7 +1,12 @@
 #define object_type
-hittable
+carryable
 
 #define create
+doesnthurt=1;
+carryable=1;
+active=1;
+carry=0;
+
 if !(custom_sprite_exists("box")) {
     sprite_index=add_custom_sprite(myobjdir+"box.png","box",0,0,0,0);
 } else {
@@ -9,9 +14,9 @@ if !(custom_sprite_exists("box")) {
 }
 
 #define step
-blockbounce()
-if (goinup) upwardthrust()
-wait=max(0,wait-1)
+
+#define carry_release
+carry=0;
 
 #define draw
-draw_sprite(sprite_index,1,x,y+dy)
+draw_self();

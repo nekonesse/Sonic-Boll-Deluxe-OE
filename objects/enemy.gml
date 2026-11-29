@@ -21,6 +21,8 @@ redturn=0
 active=0
 animated=0
 sdir="0"
+carryable = false;
+nostomp = false;
 parent_event = noone;
 
 if (object_index!=piranha) {

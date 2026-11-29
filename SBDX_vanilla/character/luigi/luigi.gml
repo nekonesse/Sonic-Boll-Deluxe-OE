@@ -480,14 +480,6 @@ if (bbut && (count_projectiles() < 2) && !crouch) {
 
 if ((bkey || xkey)) {
     if (!jump && !bellyslide) run=1.5
-} else {
-    if (carry) {
-        updatecarry()
-        if (!down) {throw=16 instance_create(carryid.x,carryid.y,kickpart) sound("enemykick")}
-        with (carryid) event_user(0)
-        carryid=noone
-        carry=0
-    }
 }
 
 if (cbut) {
@@ -818,41 +810,7 @@ if (sprite="stand")
 else if sprite!="wait" waittime=0
 }
 
-coll=instance_place(x+(abs(hsp)+2)*xsc,y,cork)
-if (coll || carryid.object_index==cork) && (!coll.time) {
-	if ((bkey || xkey) && !carry && !spin && !dropkick && !galspin && size!=5) {
-		coll.carry=id coll.owner=id carryid=coll
-		carry=1
-		skidding=0
-		updatecarry()
-	} else if !((bkey || xkey)) { 
-		if (carry) {
-			updatecarry()
-			if (!down) {throw=16 instance_create(carryid.x,carryid.y,kickpart) sound("enemykick")}
-			with (carryid) event_user(0)
-			carryid=noone
-			carry=0
-		}
-    }              	
-}
-
-coll=instance_place(x+(abs(hsp)+2)*xsc,y,litbobomb)
-if (coll || carryid.object_index==litbobomb) && (!coll.time) {
-	if ((bkey || xkey) && !carry && !spin && !dropkick && !galspin && size!=5) {
-		coll.carry=id coll.owner=id carryid=coll
-		carry=1
-		skidding=0
-		updatecarry()
-	} else if !((bkey || xkey)) { 
-		if (carry) {
-			updatecarry()
-			if (!down) {throw=16 instance_create(carryid.x,carryid.y,kickpart) sound("enemykick")}
-			with (carryid) event_user(0)
-			carryid=noone
-			carry=0
-		}
-    }              	
-}
+com_carry((bkey || xkey), (!spin && !dropkick && !galspin && size!=5))
 
 if (!jump) {
 	vsp=0
@@ -1084,11 +1042,7 @@ if (coll) {
             if (coll.type="spiny" && (coll.vspeed-vsp)*coll.ysc<0) {
                 hurtplayer("enemy") exit
             } else if (!coll.kicked || (coll.stop && (coll.owner=id || coll.vspeed>=0))) {
-                if ((bkey || xkey) && !carry && !spin && !dropkick) {
-                    coll.carry=id coll.owner=id coll.alarm[1]=600 coll.alarm[2]=-1 carryid=coll
-                    carry=1
-    skidding=0
-                } else { 
+                if !((bkey || xkey) && !carry && !spin && !galspin && !dropkick) {
                     if (coll.stop && !coll.kicked && size!=5) doscore_p(8000)
                     else if size!=5 {seqcount=max(seqcount,2+scorelok1) doscore_p()}
                     if (jump) {
@@ -1169,7 +1123,7 @@ pipe=0
 sprongin=0
 speed=0
 if (skidding) {soundstop(name+"skid") skidding=0}
-if (carry && carryid) {with (carryid) event_user(0) carryid=noone carry=0}
+if (carry && carryid) {updatecarry() with (carryid) event_user(0) carryid=noone carry=0}
 onvine=0
 energy=0
 braking=0

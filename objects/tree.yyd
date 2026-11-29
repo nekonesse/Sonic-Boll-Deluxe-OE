@@ -711,6 +711,7 @@
 			|customobjecthittable
 			|customobjectmoving
 			|customobjectmovingphaser
+			|customobjectcarryable
 		|staticdummy
 		|objectdummy
 		|enemydummy

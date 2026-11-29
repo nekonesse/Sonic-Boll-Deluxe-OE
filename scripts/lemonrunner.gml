@@ -126,6 +126,9 @@ repeat (8) {
                                         case "movingphaser":
                                         _obj = customobjectmovingphaser
                                         break;
+                                        case "carryable":
+                                        _obj = customobjectcarryable
+                                        break;
                                         default: _obj = customobject break;
                                     }
                                     iscustomobject = true;

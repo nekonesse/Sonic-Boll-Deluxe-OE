@@ -129,6 +129,16 @@ instance_deactivate_object(button)
 instance_deactivate_object(detector)
 instance_deactivate_object(lightbulb)
 
+with(customobject) if !(dont_deactivate) {instance_deactivate_object(id)}
+with(customobjectenemy) if !(dont_deactivate) {instance_deactivate_object(id)}
+with(customobjectcollider) if !(dont_deactivate) {instance_deactivate_object(id)}
+with(customobjectbarrier) if !(dont_deactivate) {instance_deactivate_object(id)}
+with(customobjectphaser) if !(dont_deactivate) {instance_deactivate_object(id)}
+with(customobjecthittable) if !(dont_deactivate) {instance_deactivate_object(id)}
+with(customobjectmoving) if !(dont_deactivate) {instance_deactivate_object(id)}
+with(customobjectmovingphaser) if !(dont_deactivate) {instance_deactivate_object(id)}
+with(customobjectcarryable) if !(dont_deactivate) {instance_deactivate_object(id)}
+
 /*instance_activate_object(orbinautgreen)
 instance_activate_object(orbinautblue)
 instance_activate_object(orbinautred)

@@ -395,7 +395,7 @@ if (what="more" || what="all") {
         i+=1
     }
 
-    str="select,damage,shielddamage,ringdamage,die,jump,win,step,bonk,super,"+global.soundlist[index]
+    str="select,damage,shielddamage,ringdamage,die,jump,win,step,bonk,super,carry,throw,"+global.soundlist[index]
     do {
         p=string_pos(",",str)
         if (p=0) p=string_length(str)+1

@@ -64,6 +64,7 @@ while(_folder != "") {
                     case "updatedeities":
                     case "editobjmenu":
                     case "editobjdataname":
+                    case "on_carry": //start carrying carryable object
                     case "carry_release": //letting go of carryable object
                     case "hitblock": //hittable
                         _codestr = loopThrough(_key, _filepath)

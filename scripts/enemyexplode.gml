@@ -8,7 +8,7 @@ with (global.coll) {
     unfresh=coll.unfresh
     if (!unfresh) enemyc+=1
     if (name="ashura" && bounce) {bounce=0 fall=0 vsp=-6+3*!akey canstopjump=akey}
-    if (kek && jump && !(name="robo" && vsp>5)) {if (spinjump) vsp=-3-akey*1.5 else vsp=min(vsp,-2,-vsp)}
+    if (kek && jump) {if (spinjump) vsp=-3-akey*1.5 else vsp=min(vsp,-2,-vsp)}
 }
 
 with (argument[0]) {
@@ -74,9 +74,15 @@ with (argument[0]) {
         sound("systemhit")
     }
 
-    with(parent_event) event_user(1);
+    if (object_index=lakitu) {
+        with(parent_event) event_user(1);
 
-    if (object_index=lakitu) {respawned=1 y=-verybignumber alarm[0]=960} else if !did_you_think_killing_me_would_kill_me {//scoring
+        respawned=1
+        y=-verybignumber
+        alarm[0]=960
+    } else if !did_you_think_killing_me_would_kill_me && !nostomp {//scoring
+        with(parent_event) event_user(1);
+
         with player {
             if (argument_count=2)
                 doscore_p(scoresequence(argument[1]))

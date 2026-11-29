@@ -467,14 +467,6 @@ if (bbut && (count_projectiles() < 2) && !crouch && !dive) {
 
 if ((bkey || xkey)) {
     if (!jump && !bellyslide) run=1.5
-} else {
-    if (carry) {
-        updatecarry()
-        if (!down) {throw=16 instance_create(carryid.x,carryid.y,kickpart) sound("enemykick")}
-        with (carryid) event_user(0)
-        carryid=noone
-        carry=0
-    }
 }
 
 if (cbut) {
@@ -782,41 +774,7 @@ if (sprite="stand")
 else if sprite!="wait" waittime=0
 }
 
-coll=instance_place(x+(abs(hsp)+2)*xsc,y,cork)
-if (coll || carryid.object_index==cork) && (!coll.time) {
-	if ((bkey || xkey) && !carry && !spin && !dropkick && !dive && size!=5) {
-		coll.carry=id coll.owner=id carryid=coll
-		carry=1
-		skidding=0
-		updatecarry()
-	} else if !((bkey || xkey)) { 
-		if (carry) {
-			updatecarry()
-			if (!down) {throw=16 instance_create(carryid.x,carryid.y,kickpart) sound("enemykick")}
-			with (carryid) event_user(0)
-			carryid=noone
-			carry=0
-		}
-    }              	
-}
-
-coll=instance_place(x+(abs(hsp)+2)*xsc,y,litbobomb)
-if (coll || carryid.object_index==litbobomb) && (!coll.time) {
-	if ((bkey || xkey) && !carry && !spin && !dropkick && !dive && size!=5) {
-		coll.carry=id coll.owner=id carryid=coll
-		carry=1
-		skidding=0
-		updatecarry()
-	} else if !((bkey || xkey)) { 
-		if (carry) {
-			updatecarry()
-			if (!down) {throw=16 instance_create(carryid.x,carryid.y,kickpart) sound("enemykick")}
-			with (carryid) event_user(0)
-			carryid=noone
-			carry=0
-		}
-    }              	
-}
+com_carry((bkey || xkey), (!spin && !dropkick && !dive && size!=5))
 
 if (!jump) {
 	vsp=0
@@ -979,7 +937,7 @@ with (enemy) if (phase!=other.id && !lock && !carry)
 
 if (coll) {
     if (!coll.damage_player_on_contact) {
-    if ((hsp*xsc)>=2 && !carry) {triplejump+=0.5}  
+    if ((hsp*xsc)>=2 && !carry) {triplejump+=0.5}
     
         calcfall=fall
         if (fall=5 || fall=12) calcfall=0
@@ -1007,7 +965,7 @@ if (coll) {
         if (star  
         || (spin && type!=spinyegg && type!=beetle && type!=shell)
         || (pound>13 && type!=piranha && type!=spinyegg && type!=spiny)) {
-            if size==5 && !spin && !star && (hurt || piped || (intangible() && !diggity)) {if vsp<=0 {hurtplayer("enemy") exit} else playsfx(name+"smalljump",0,3.6) vsp=-3-((ckey && spin) || (akey && star))*1.5 canstopjump=akey if !pound exit else pound=0}
+            if size==5 && !spin && !star && (hurt || piped || (intangible() && !diggity)) {if vsp<=0 {if !coll.doesnthurt hurtplayer("enemy") exit} else playsfx(name+"smalljump",0,3.6) vsp=-3-((ckey && spin) || (akey && star))*1.5 canstopjump=akey if !pound exit else pound=0}
             instance_create(mean(x,coll.x),mean(y,coll.y),kickpart)
             if (type=hammerbro) seqcount=max(5,seqcount)
             enemydie(coll)                
@@ -1015,7 +973,7 @@ if (coll) {
         }
         
         if (spinjump) {
-            if (fall && (hurt || piped || (intangible() && !diggity))) {if (y>coll.y && type!=shell && type!=bomb && type!=boo && type!=urchin ) hurtplayer("enemy")}
+            if (fall && (hurt || piped || (intangible() && !diggity))) {if (y>coll.y && type!=shell && type!=bomb && type!=boo && type!=urchin ) if !coll.doesnthurt hurtplayer("enemy")}
             else if (type=spinyegg || type=spiny || type=piranha) {
                 instance_create(mean(x,coll.x),mean(y,coll.y),kickpart)
                 playsfx(name+"spinbounce",0,1+(size==5)/3)
@@ -1030,34 +988,30 @@ if (coll) {
     if (hurt || piped || (intangible() && !diggity)) exit
         
         if (type=piranha || coll.damage_player_on_contact)  {
-            hurtplayer("enemy")
+            if !coll.doesnthurt hurtplayer("enemy")
             exit
         }
         
         if (spin) {
             if (type=shell) {if size==5 {playsfx(name+"smalljump",0,3.6) vsp=-3-ckey*1.5 canstopjump=akey exit} else if (coll.type!="beetle") {enemydie(coll) exit}}
             else if (type=beetle) {if size==5 {playsfx(name+"smalljump",0,3.6) vsp=-3-ckey*1.5 canstopjump=akey exit} else {hsp=0 jump=1 jumpspd=0.5 dropkick=1 spin=0 enemystomp(coll) exit}}
-            else if (type=spinyegg) {hurtplayer("enemy") exit}
+            else if (type=spinyegg) {if !coll.doesnthurt hurtplayer("enemy") exit}
             else {if size==5 {playsfx(name+"smalljump",0,3.6) vsp=-3-ckey*1.5 canstopjump=akey exit} else enemydie(coll) exit}
         }
                          
         if (type=spiny) {
             if (!fall && vsp<0) enemyexplode(coll)
-            else hurtplayer("enemy") exit
+            else if !coll.doesnthurt hurtplayer("enemy") exit
         }
         if (type=spinyegg) {
-            if (punch && punch<=10) enemydie(coll) else hurtplayer("enemy") exit
+            if (punch && punch<=10) enemydie(coll) else if !coll.doesnthurt hurtplayer("enemy") exit
         }                
                 
-        if (type=shell && !coll.time) {          
+        if (type=shell && !coll.time) {
             if (coll.type="spiny" && (coll.vspeed-vsp)*coll.ysc<0) {
-                hurtplayer("enemy") exit
+                if !coll.doesnthurt hurtplayer("enemy") exit
             } else if (!coll.kicked || (coll.stop && (coll.owner=id || coll.vspeed>=0))) {
-                if ((bkey || xkey) && !carry && !spin && !dropkick && !dive) {
-                    coll.carry=id coll.owner=id coll.alarm[1]=600 coll.alarm[2]=-1 carryid=coll
-                    carry=1
-    skidding=0
-                } else { 
+                if !((bkey || xkey) && !carry && !spin && !dropkick && !dive) {
                     if (coll.stop && !coll.kicked && size!=5) doscore_p(8000)
                     else if size!=5 {seqcount=max(seqcount,2+scorelok1) doscore_p()}
                     if (jump) {
@@ -1083,7 +1037,7 @@ if (coll) {
                     coll.owner=id
                     coll.phase=id
                     exit
-                } else if (coll.kicked && (!coll.stop || (coll.owner!=id && coll.vspeed<0)) && (vsp<0 || !jump)) {hurtplayer("enemy") exit}
+                } else if (coll.kicked && (!coll.stop || (coll.owner!=id && coll.vspeed<0)) && (vsp<0 || !jump)) {if !coll.doesnthurt hurtplayer("enemy") exit}
                 else {
                     if size==5 {playsfx(name+"smalljump",0,3.6) vsp=-3-akey*1.5 canstopjump=akey if fall=12 fall=5 exit}
                     with (coll) {hspeed=0 owner=noone phase=other.id stop=0 kicked=0 time=15}
@@ -1094,25 +1048,25 @@ if (coll) {
         
         if (type=blooper) {
             if (jump && (!calcfall || !water) && vsp>0) {if (calcfall) enemystomp(coll,5) else enemyexplode(coll)}
-            else hurtplayer("enemy") exit
+            else if !coll.doesnthurt hurtplayer("enemy") exit
         }
         
         if (type=cheepred || type=cheepwhite) {
             if (jump && !calcfall) {enemyexplode(coll) exit}
-            else {hurtplayer("enemy") exit}
+            else {if !coll.doesnthurt hurtplayer("enemy") exit}
         }
         
         if (jump) {
             if (type=koopa || type=beetle || object_is_ancestor(type,koopa)) {
                 if (vsp<0) {
-                    if (calcfall) hurtplayer("enemy")
+                    if (calcfall) if !coll.doesnthurt hurtplayer("enemy")
                     else if size==5 {playsfx(name+"smalljump",0,3.6) vsp=-3-akey*1.5 canstopjump=akey exit}
                     else enemyexplode(coll) exit
                 }
             } else {
                 if (!calcfall && size!=5) {enemyexplode(coll) exit}
                 if size==5 {playsfx(name+"smalljump",0,3.6) vsp=-3-akey*1.5 canstopjump=akey if fall=12 fall=5 exit}
-                if (vsp<0) {hurtplayer("enemy") exit}
+                if (vsp<0) {if !coll.doesnthurt hurtplayer("enemy") exit}
             }
             
             if (type=bulletbill)
@@ -1126,12 +1080,12 @@ if (coll) {
             if (type=hammerbro) seqcount=max(5,seqcount)
             if (fall=12) fall=5     
             dive=0                   
-            if size==5 {if vsp<=0 {hurtplayer("enemy") exit} else playsfx(name+"smalljump",0,3.6) vsp=-3-akey*1.5 canstopjump=akey exit}
+            if size==5 {if vsp<=0 {if !coll.doesnthurt hurtplayer("enemy") exit} else playsfx(name+"smalljump",0,3.6) vsp=-3-akey*1.5 canstopjump=akey exit}
             enemystomp(coll) exit      
         } else if (coll.vspeed<0 && coll.y>y+8) {if size==5 {playsfx(name+"smalljump",0,3.6) vsp=-3-akey*1.5 canstopjump=akey exit} else {jump=1 fall=1 dive=0 vsp=-0.5 enemystomp(coll) exit}} //boll team watching me paste this same line 12 times like an idiot:
         
-        hurtplayer("enemy")   
-    } else if (!star && !flash) hurtplayer("enemy")
+        if !coll.doesnthurt hurtplayer("enemy")   
+    } else if (!star && !flash && !coll.doesnthurt) hurtplayer("enemy")
 }    
 
 #define hurt
@@ -1139,7 +1093,7 @@ pipe=0
 sprongin=0
 speed=0
 if (skidding) {soundstop(name+"skid") skidding=0}
-if (carry && carryid) {with (carryid) event_user(0) carryid=noone carry=0}
+if (carry && carryid) {updatecarry() with (carryid) event_user(0) carryid=noone carry=0}
 onvine=0
 energy=0
 braking=0

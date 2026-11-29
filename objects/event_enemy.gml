@@ -23,9 +23,16 @@ srcy=unreal(string_delete(src,1,p),0)*16
 
 checkenemy = instance_place(x+srcx,y+srcy,enemy);
 if !(checkenemy) {
-    checkenemy = instance_place(x+srcx,y+srcy,bowserboss);
+    if !(checkenemy) {
+        checkenemy = instance_place(x+srcx,y+srcy,customobjectenemy);
+        if !(checkenemy) {
+            checkenemy = instance_place(x+srcx,y+srcy,enemydummy);
+            if !(checkenemy) {
+                checkenemy = instance_place(x+srcx,y+srcy,bowserboss);
+            }
+        }
+    }
 }
-
 
 if (checkenemy) {
     checkenemy.parent_event = id;

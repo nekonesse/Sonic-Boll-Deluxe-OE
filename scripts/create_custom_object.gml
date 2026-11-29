@@ -24,6 +24,9 @@ if is_string(argument2) {
         case "movingphaser":
         _obj = customobjectmovingphaser
         break;
+        case "carryable":
+        _obj = customobjectcarryable
+        break;
         default: _obj = customobject break;
     }
     o=instance_create(argument0,argument1,_obj)
