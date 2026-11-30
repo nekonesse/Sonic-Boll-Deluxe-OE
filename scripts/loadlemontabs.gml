@@ -36,6 +36,11 @@ switch(argument0) {
     l[ 0]=-1           l[ 1]=-1     l[ 2]=coin      l[ 3]=itemring    l[ 4]=mushroom    l[ 5]=mushmini   l[ 6]=starman     l[ 7]=starshard        l[8]=shell           l[ 9]=token              l[10]=-1       l[11]=-1         l[12]=-1     l[13]=-1      l[14]=-1    l[15]=-1        l[16]=-1    l[17]=-1       l[18]=-1     l[19]=-1
     l[20]=-1           l[21]=-1     l[22]=redcoin   l[23]=redring     l[24]=flower      l[25]=lifemush   l[26]=shield      l[27]=jumprefresh      l[28]=pswitch        l[29]=tokencruncher      l[30]=-1       l[31]=tencoin    l[32]=-1     l[33]=-1      l[34]=-1    l[35]=-1        l[36]=-1    l[37]=-1       l[38]=-1     l[39]=-1
     l[40]=-1           l[41]=-1     l[42]=keyitem   l[43]=carditem    l[44]=feather     l[45]=mushpoison l[46]=itemlaunch  l[47]=monitor          l[48]=bluecoin       l[49]=cardreader         l[50]=-1       l[51]=-1         l[52]=-1     l[53]=-1      l[54]=-1    l[55]=-1        l[56]=-1    l[57]=-1       l[58]=-1     l[59]=-1
+
+    if settings("topsecret") {
+        l[10]=beetroot
+        l[30]=greenlui
+    }
     break;
     case 2: //Hazards
     l[ 0]=-1           l[ 1]=goomba        l[ 2]=koopa       l[ 3]=piranha        l[ 4]=fbarblock          l[ 5]=sonicspike    l[ 6]=spikecrusher     l[ 7]=ballcannon         l[8]=ballcannonquad      l[ 9]=singlecheep      l[10]=blooper               l[11]=newtron           l[12]=montymole  l[13]=lakitu         l[14]=bowserboss  l[15]=bombenemy         l[16]=-1  l[17]=delfruit       l[18]=-1     l[19]=-1
