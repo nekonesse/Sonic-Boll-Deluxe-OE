@@ -129,7 +129,7 @@ instance_deactivate_object(button)
 instance_deactivate_object(detector)
 instance_deactivate_object(lightbulb)
 
-/*
+
 instance_activate_object(customobject);
 instance_activate_object(customobjectenemy);
 instance_activate_object(customobjectcollider);
@@ -154,7 +154,7 @@ repeat(ds_list_size(list)) {
     instance_deactivate_object(ds_list_find_value(list, i));
     i+=1;
 }
-ds_list_destroy(list);*/
+ds_list_destroy(list);
 
 /*instance_activate_object(orbinautgreen)
 instance_activate_object(orbinautblue)
