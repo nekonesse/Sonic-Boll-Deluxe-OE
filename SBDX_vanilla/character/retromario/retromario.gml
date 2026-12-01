@@ -469,7 +469,7 @@ if ((abut || jumpbufferdo || jumpglitch) && !springin) {
         jump=1
         jumpglitch=false
          if (size==7) luijump=9
-		if (run && energy=maxe && abs(hsp+hyperspeed)>3) {runjump=1}
+		if (run && energy=maxe && abs(hsp+hyperspeed)>2.4) {runjump=1}
         fall=0
         dropkick=0
         braking=0
