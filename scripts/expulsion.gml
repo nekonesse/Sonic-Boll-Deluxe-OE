@@ -1,6 +1,12 @@
 var cl,cr,cu,cd,cx,cy,cc;
 
-if (expulsionbias=0) expulsionbias=-xsc
+if (expulsionbias=0) {
+    if (name != "retromario") {
+        expulsionbias=-xsc
+    } else {
+        expulsionbias=xsc
+    }
+}
 tempkill=1
 
 if (jump) exit

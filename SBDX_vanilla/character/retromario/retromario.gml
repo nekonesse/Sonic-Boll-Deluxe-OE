@@ -31,6 +31,7 @@ powerupfreeze=0;
 jumpglitch=false;
 walljumpglitch=false;
 runningtimer=0;
+cancrouch=1;
 
 __tempstore = 0;
 __temphsp = 0;
