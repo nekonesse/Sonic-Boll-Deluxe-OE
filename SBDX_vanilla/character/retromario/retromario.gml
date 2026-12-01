@@ -288,7 +288,7 @@ sprite="climbing" frspd=sign(left+right+up+down)
 else if (fall=6) {sprite="stand"}
 else if (water || size=3) {sprite="swim" if (swim) sprite="paddle"}
 else if (bonk) {sprite="bonk"} 
-else {sprite="jump" if (vsp>0) sprite="fall"}
+else {sprite="jump" if (vsp>0) sprite="fall" if (!carry && runjump) sprite="runjump"}
 } else {
 	if (push!=0 && !carry) {sprite="push" frspd=1+abs(hsp/3)}
 	else if (braking && !carry) {sprite="brake" xsc=-brakedir}
