@@ -31,6 +31,7 @@ powerupfreeze=0;
 jumpglitch=false;
 walljumpglitch=false;
 runningtimer=0;
+cancrouch=1;
 
 __tempstore = 0;
 __temphsp = 0;
@@ -287,7 +288,7 @@ sprite="climbing" frspd=sign(left+right+up+down)
 else if (fall=6) {sprite="stand"}
 else if (water || size=3) {sprite="swim" if (swim) sprite="paddle"}
 else if (bonk) {sprite="bonk"} 
-else {sprite="jump" if (vsp>0) sprite="fall"}
+else {sprite="jump" if (vsp>0) sprite="fall" if (!carry && runjump) sprite="runjump"}
 } else {
 	if (push!=0 && !carry) {sprite="push" frspd=1+abs(hsp/3)}
 	else if (braking && !carry) {sprite="brake" xsc=-brakedir}
@@ -468,7 +469,7 @@ if ((abut || jumpbufferdo || jumpglitch) && !springin) {
         jump=1
         jumpglitch=false
          if (size==7) luijump=9
-		if (run && energy=maxe && abs(hsp+hyperspeed)>3) {runjump=1}
+		if (run && energy=maxe && abs(hsp+hyperspeed)>2.4) {runjump=1}
         fall=0
         dropkick=0
         braking=0
