@@ -108,6 +108,7 @@ replacesound("enemyexplode",wskin+"sfx\enemyexplode.wav")
 replacesound("enemythwomp",wskin+"sfx\enemythwomp.wav")
 replacesound("enemybones",wskin+"sfx\enemybones.wav")
 replacesound("enemycrusher",wskin+"sfx\enemycrusher.wav")
+replacesound("enemyplantfire",wskin+"sfx\enemyplantfire.wav")
 
 replacesound("finalbowserdie",wskin+"sfx\finalbowserdie.wav")
 replacesound("finalbowserfall",wskin+"sfx\finalbowserfall.wav")

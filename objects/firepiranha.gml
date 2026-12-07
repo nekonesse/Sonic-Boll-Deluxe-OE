@@ -94,16 +94,26 @@ if (loose) {
     }
 }
 
-var dir,p;
-p=nearestplayer();
-if (p.y < y-32) {
-    dir = -1;
+if !fired {
+    //var dir,p;
+    p=nearestplayer();
+    if (p.y < y-32) {
+        dir = -1;
+        sprite="firepiranhaup"
+    } else if (p.y > y+24) {
+        dir = 1;
+        sprite="firepiranhadown"
+    } else {
+        dir = 0;
+        sprite="firepiranhamiddle"
+    }
+}
+
+if (dir = -1) {
     sprite="firepiranhaup"
-} else if (p.y > y+24) {
-    dir = 1;
+} else if (dir = 1) {
     sprite="firepiranhadown"
 } else {
-    dir = 0;
     sprite="firepiranhamiddle"
 }
 
@@ -114,11 +124,12 @@ xsc = -esign(p.x-x,1)
 if (active) firetime+=1
 
 if (firetime>=90) {
+    sound("enemyplantfire")
     firetime=0
     fired=30
     with(instance_create(x,y-8,fireballplant)) {
         hspeed = -other.xsc;
-        vspeed = (dir*0.5)*other.ysc;
+        vspeed = (other.dir*0.5)*other.ysc;
         xsc = -other.xsc;
         owner = other.id;
         orig = other.id;
