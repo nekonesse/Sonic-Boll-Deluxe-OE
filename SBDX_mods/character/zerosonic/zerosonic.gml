@@ -33,7 +33,7 @@ spindash=0
 spin=0
 push=0
 super=0
-boosting=0
+boost=0
 insta=0
 
 
@@ -47,9 +47,11 @@ if (insta && insta<14) {
 }
 
 #define grabflagpole
-grabflagpole=1
-hsp=0
-vsp=0
+if (global.mplay>1) {
+    grabflagpole=1
+    hsp=0
+    vsp=0
+}
 
 
 #define endofstage
@@ -269,27 +271,21 @@ if (h!=0) {
         } else{com_piping()}
     } else {
         if (spin) {
-            if (sign(hsp)!=h) hsp+=h*0.05*wf
+            if (sign(hsp)!=h) hsp+=h*(0.05+0.05*boost)*wf
         } else {
-            if (!jump) { //ground accel
-                if (sign(hsp)!=h) {
-                    if (abs(hsp)>maxspd*0.8) {
-                        braking=1
-						skidding=1
-						playsfx(name+"skid")
-                        brakedir=h
-                    }
-                    hsp+=0.33*wf*h
-                    if (abs(hsp)<0.5) xsc=h
-                } else {
-                    hsp+=0.06*wf*h
-					if size==5 hsp+=0.02*wf*h
-                    braking=0
-                    xsc=h
-                }
-            } else {
-                hsp+=0.08*wf*h
-                xsc=h
+            if (!jump) {
+				if (sign(hsp)!=h) {
+					if (abs(hsp)>1.5) {braking=1 breakdir=h}
+					hsp+=(0.33)*wf*h
+					if (abs(hsp)<0.5) xsc=h
+				} else {
+					hsp+=((0.06+0.05*boost)*!spin*wf*h)
+					braking=0
+					xsc=h
+				}  
+			} else {
+				hsp+=(0.08+0.05*boost)*wf*h
+				xsc=h
 		collwin=instance_place(x+hsp,0,goalblock)
 		if collwin {hsp=0 fallsprite="dash" collwin.owner=id with collwin{ event_user(4)}}
             }
@@ -306,7 +302,7 @@ if ((abut || jumpbufferdo) && (!springin)) {
     if (!jump||fall=69||grabflagpole) { //jump
         if (hsp==0 && crouch && push==0 && size && size!=5 &&fall!=69) {
             playsfx(name+"spindash",0,1+(median(0,spindash-1,3)/3)*skindat("pitchdash"+string(p2)))
-            spindash=min(4,spindash+1)
+            spindash=min(5,spindash+1)
             tempbrick=1
         } else if ((size==5 && !collision(0,-4)) || size!=5) {
             jumpsnd=playsfx(name+"jump")
@@ -339,9 +335,10 @@ if ((abut || jumpbufferdo) && (!springin)) {
             if (down && size && size<5) dropdash=1 else {
              insted=1
              fall=0
-                insta=1 alarm[1]=20+water*10-(name="ashura")*10
+                insta=1 alarm[1]=20+water*10
             instashieldin=1
                 if (!size) {i.image_xscale=0.75 i.image_yscale=0.75}
+				playsfx(name+"insta")
             }
         }
         jumpbuffer=4*!jumpbufferdo
@@ -366,7 +363,7 @@ if (!akey) {
 if (bbut) {
     if (spindash || (hsp=0 && crouch && push=0 && size && size!=5)) {
         playsfx(name+"spindash",0,1+(median(0,spindash-1,3)/3)*skindat("pitchdash"+string(p2)))
-        spindash=min(4,spindash+1)
+        spindash=min(5,spindash+1)
         tempbrick=1
     } else {
 		//Sonic Boom
@@ -381,7 +378,7 @@ if (bbut) {
         airdash=1
         playsfx(name+'release')
         fall=0
-        breaking=0
+        braking=0
         
         if (right!=left) {
             hsp=max(2-(up || down),abs(median(-4,hsp+(right-left)*(3-(up || down)),4)))*(right-left)
@@ -404,7 +401,7 @@ if (bbut) {
 if (cbut) {
     if (spindash || (crouch && down && size && size!=5)) {
         playsfx(name+"spindash",0,1+(median(0,spindash-1,3)/3)*skindat("pitchdash"+string(p2)))
-        spindash=min(4,spindash+1)
+        spindash=min(5,spindash+1)
         tempbrick=1
     }
 }
@@ -442,13 +439,13 @@ if (piped || move_lock) exit
 //speed limits
 if (!jump) if (loose || spin || crouch) {
     braking=0
-    frick=0.06
-    if (spin) frick=0.005
+    frick=0.066
+    if (spin) frick=0.006
     hsp=max(0,abs(hsp)-frick)*sign(hsp)
 }
 
 //speed cap rubberband formula
-maxspd=(3+!!size*0.5+(size==5)*0.55+spin+boosting*0.5)*wf
+maxspd=(3+!!size*0.5+(size==5)*0.55+spin+boost*0.5)*wf
 if (abs(hsp)>maxspd) hsp=(abs(hsp)*2+maxspd)/3*sign(hsp)
 
 vsp=min(7+downpiped,vsp)
@@ -468,16 +465,7 @@ if (!dead && !grabflagpole) {
     if (jump) {
         //gravity
         hang=0
-        if (fall=10 && super) {
-            hsp+=(right-left)*0.25
-            if (name="ashura") vsp+=(down-up)*0.15-0.075
-            else vsp+=(down-up)*0.15+0.05+0.1*max(0,2-abs(hsp))*(vsp<2)
-            l=median(0,point_distance(0,0,hsp,vsp)-0.05,3)
-            d=point_direction(0,0,hsp,vsp)
-            hsp=lengthdir_x(l,d)
-            vsp=lengthdir_y(l,d)
-            xsc=esign(hsp,xsc)
-        } else if fall!=69 {
+        if fall!=69 {
             vsp+=0.15*wf-(size=5 && vsp>-0.35 && !water)*0.075
         }
 		vine_climbing()
@@ -555,9 +543,6 @@ if (super) power_lv+=1
 
 if (piped) exit
 
-if (boost) {boosting=1 boost=0} //i wanna use MY variable
-if (!boosting) {boost=0}
-
 maxe=6-2*!!size
  
     if (dropdash) {if (dropdash=19) playsfx("zerosonicdrop") dropdash=min(20,dropdash+1)}
@@ -569,21 +554,9 @@ maxe=6-2*!!size
 	
     if (point_distance(0,0,hsp,vsp)>maxspd-0.75 && !water && !finish) {
         if (mcs>32) {mcs=0 energy+=1}
-        if (energy=maxe) {if (!boosting) {shoot(x,y,psmoke) playsfx("zerosonicrelease")} boosting=1}
-    } else if (mcs>20) {mcs=0 energy=max(0,energy-1) if (energy=0) boosting=0}
+        if (energy=maxe) {if (!boost) {shoot(x,y,psmoke) playsfx("zerosonicrelease")} boost=1}
+    } else if (mcs>20) {mcs=0 energy=max(0,energy-1) if (energy=0) boost=0}
 
-
-//semi-accurate afterimage management
-//good enough i'd say, unless i went a step further to using zero's actual graphics for it
-if (boosting) {
-        if (hurt) {boosting=0 energy=0}
-        if (hsp=0 && vsp=0) mcs+=1
-        if global.bgscroll mod 3 = 1 with (instance_create(x,y,afterimage)) {
-            event_user(0)
-			k=(160-other.mcs) mod 8 
-        }    
-    }
-with (afterimage) if owner=other.id {visible=!k}
 
 
 //waiting animation
@@ -606,7 +579,7 @@ if (!jump) {
 
     //skidding
     if (push=0 && hsp!=0 && braking) {
-        playsfx(name+"skid")
+        if !skidding playsfx(name+"skid")
 		skidding=1
     } else if (skidding) {soundstop(name+"skid") skidding=0}
 }
@@ -663,15 +636,13 @@ if (spindash || spin) {
     }
     
     if (spindash) {
-        spindash=max(1,spindash-0.025)
+        spindash=max(1,spindash-0.05)
         if (!crouch) && !(jump) {
-            //if (spindash>3) boost=3
             spin=1
-            hsp=xsc*6*(0.75+0.075*median(0,spindash,2))
+            hsp=xsc*(maxspd*(0.5+min(5,spindash)/10))
             spindash=0
-            
-                soundstop(name+"spindash")
-                playsfx(name+"release")
+			soundstop(name+"spindash")
+			playsfx(name+"release")
             
         }
         if (hsp!=0) && !(jump) spindash=0
@@ -892,7 +863,7 @@ if ((!size || size==5 || ohgoditslava) && !shielded && global.rings[p2]==0) {
     fall=0
     pound=0  
     braking=0
-    boosting=0
+    boost=0
     upper=0
     hyperspeed=0
     playsfx(name+"damage")
