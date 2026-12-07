@@ -19,8 +19,13 @@ with (instance_create(0,0,rostercursor)) p2=1
 var n; n=instance_number(rostercursor)
 with (rostercursor) {
     image_blend=playercol(p2)
-    x=200+(p2-n/2)*16
-    y=408
+    if (room=ta_roster) {
+        x=256+(p2-n/2)*16
+        y=184
+    } else {
+        x=200+(p2-n/2)*16
+        y=408
+    }
 }
 #define Step_0
 /*"/*'/**//* YYD ACTION
