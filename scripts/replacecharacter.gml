@@ -293,13 +293,13 @@ if (what="more" || what="all") {
     
     if (dir != allyourbase) {
         charmusdir = allyourbase
-        if (name="kid") replacecharmusic("reset",slot,1)
+        replacecharmusic("reset",slot,1)
         replacecharmusic("princess",slot,1)  
         replacecharmusic("super",slot,1)
         replacecharmusic("starman",slot,1)
         charmusdir = dir
     }
-    if (name="kid") replacecharmusic("reset",slot,nukeprevious)
+    replacecharmusic("reset",slot,nukeprevious)
     replacecharmusic("princess",slot,nukeprevious)  
     replacecharmusic("super",slot,nukeprevious)
     replacecharmusic("starman",slot,nukeprevious)
