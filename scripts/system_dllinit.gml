@@ -20,3 +20,7 @@ global.dll_dragaccept=external_define("sbdrg.dll","AcceptFiles",dll_stdcall,ty_r
 global.dll_dragnum=external_define("sbdrg.dll","CheckDraggedNum",dll_stdcall,ty_real,1,ty_real)
 global.dll_dragname=external_define("sbdrg.dll","CheckDraggedFname",dll_stdcall,ty_string,2,ty_real,ty_real)
 global.dll_dragclear=external_define("sbdrg.dll","ClearLastDrop",dll_stdcall,ty_real,0)
+
+
+//screen reader accessibility (Tolk)
+a11y_init()

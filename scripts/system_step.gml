@@ -9,6 +9,7 @@ if (room=boot) {if (started) system_crash()} else started=1
 mus_update()
 debug_update()
 input_update()
+a11y_update()
 
 //replace spr_unknown if it is deleted
 if !sprite_exists(spr_unknown) sprite_assign(spr_unknown,spr_unknown_bak)
@@ -81,3 +82,4 @@ repeat(ds_list_size(list)) {
     code_execute(ds_list_find_value(list,i));
     i+=1;
 }
+

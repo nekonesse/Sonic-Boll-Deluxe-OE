@@ -184,6 +184,10 @@
 	|system_end
 	|system_screenshot
 	|system_dllinit
+	|a11y_init
+	|a11y_update
+	|a11y_say
+	|a11y_say_once
 	|debug_update
 	|menu_quickplay
 	|menu_quickplaylazyload
@@ -651,3 +655,4 @@
 	|custom_sprite_exists
 	|create_custom_object
 	|lemon_get_lemoninfo
+

@@ -13,7 +13,7 @@ else {v=scoresequence(seqcount) seqcount+=1}
 global.scor[p2]+=v
 if (v=0 && !argument[1]) {
    if settings("cog inflives") {itemc+=1 if (star) seqcount=1 sound("itemcoin") if (name="kid") bow=1 else global.scor[p2]+=10000 i= instance_create(coll.x,coll.y,scoreeffect) i.value=11 i.p2=p2 exit}
-   else {itemc+=1 if (star) seqcount=1 sound("item1up") if (name="kid") bow=1 else global.lifes+=1 i= instance_create(coll.x,coll.y,scoreeffect) i.value=10 i.p2=p2 exit}
+   else {itemc+=1 if (star) seqcount=1 sound("item1up") if (name="kid") bow=1 else {global.lifes+=1 a11y_say("Extra life. Lives "+string(global.lifes),1)} i= instance_create(coll.x,coll.y,scoreeffect) i.value=10 i.p2=p2 exit}
 }
 var d;
 if (v=100) d=0

@@ -2521,3 +2521,7 @@ has_starman
 bool
 cleanupassets
 com_carry
+a11y_init
+a11y_update
+a11y_say
+a11y_say_once

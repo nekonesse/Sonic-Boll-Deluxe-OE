@@ -79,7 +79,7 @@ with (pf1) {if (other.y<y+16 || other.y>=y+20) over=other.id}
 with (pf2) image_index=1+(other.x>x+44)
 with (pf3) event_user(1)
 with (pf4) over=1
-with (pf5) {over=other.id if object_index!=mmlegends neweroptions.str=lang("tip "+object_get_name(object_index))}
+with (pf5) {over=other.id if object_index!=mmlegends {neweroptions.str=lang("tip "+object_get_name(object_index)) a11y_say_once(neweroptions.str,"btn_"+object_get_name(object_index)+"_"+string(x)+"_"+string(y),20)}}
 with (pf6) event_user(1)
 with (pf8) if (other.x>=x) {over1=(other.y<y+19) over2=(other.y>y+116)}
 with (pf9) {over=other.id neweroptions.str=lang("tip "+object_get_name(object_index))}
@@ -148,3 +148,4 @@ if (akey) {
     if (bbut) image_index=3
     image_index=min(4,image_index+0.2)
 } else image_index=0
+

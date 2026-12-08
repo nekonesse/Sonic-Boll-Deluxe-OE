@@ -34,3 +34,5 @@ instance_activate_object(globalmanager)
 instance_activate_object(green_demon)
 instance_activate_object(global.screen_manager)
 //instance_activate_object(frameskipper)
+
+a11y_say("Paused",1)

@@ -40,3 +40,5 @@ sndp=skindat("snd_enemybigexplodeinst")
 FMODInstanceSetPause(sndp,0)
 sndp=skindat("snd_enemyexplodeinst")
 FMODInstanceSetPause(sndp,0)
+
+a11y_say("Resumed",1)

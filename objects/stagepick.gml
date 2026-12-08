@@ -16,6 +16,8 @@ image_speed=0
 if (!global.stagecount) global.nextlevel=global.levellist[1,0]
 
 str=global.nextlevel
+lastsel=-1
+a11y_stage_last=""
 
 view_xview[1]=433
 view_yview[1]=9
@@ -30,6 +32,10 @@ applies_to=self
 over=0
 mc+=1 if (mc=10) {mc=0 mq+=1}
 pickedlevel=global.levellist[sel,0]
+if (sel!=lastsel) {
+    lastsel=sel
+    a11y_say_once(string(replacebuttonnames(global.levellist[sel+1,1])),"stage_"+string(sel),20)
+}
 #define Other_10
 /*"/*'/**//* YYD ACTION
 lib_id=1

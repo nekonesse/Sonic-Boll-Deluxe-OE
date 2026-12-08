@@ -223,6 +223,7 @@ if (type="1up") {
     itemc+=1
     global.lifes+=1
     deaths=max(0,deaths-1)
+    a11y_say("Extra life. Lives "+string(global.lifes),1)
     if (super) superpower=6000
     else energy=maxe
     itemget=1
@@ -233,6 +234,7 @@ if (type="3up") {
     itemc+=1
     global.lifes+=3
     deaths=max(0,deaths-3)
+    a11y_say("Three up. Lives "+string(global.lifes),1)
     if (super) superpower=6000
     else energy=maxe
     itemget=1

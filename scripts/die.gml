@@ -40,6 +40,7 @@ gamemanager.deathplayer=id
 
 kek=instance_create(x,y,charmdeath)
 kek.shortsmallform=owner.shortsmallform
+a11y_say("Died",1)
 playsfx(name+"die")
 
 

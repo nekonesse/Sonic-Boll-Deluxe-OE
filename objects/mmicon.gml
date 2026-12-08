@@ -102,6 +102,7 @@ mmlegends.str=lang("mm "+string(image_index))
 mmlegends.yeah=""
 
 over=1
+a11y_say_once(mmlegends.str,"mm_"+string(image_index),20)
 #define Draw_0
 /*"/*'/**//* YYD ACTION
 lib_id=1
@@ -130,3 +131,4 @@ if (image_index=0) {
 draw_sprite(sprite_index,image_index+over*image_number/2,x,y)
 
 over=0
+

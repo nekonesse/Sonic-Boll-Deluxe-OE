@@ -107,7 +107,8 @@ if (pf3) {
 }
 
 if (pf2) {
-if (settings("lock "+global.charname[pf2.p2])) {
+var _cname; _cname=global.charname[pf2.p2]
+if (settings("lock "+_cname)) {
     if (pf2.p2 != lastp2) {
         my_rostercard=pf2
         string_execute(global.unlockdata[pf2.p2])
@@ -115,6 +116,9 @@ if (settings("lock "+global.charname[pf2.p2])) {
         my_rostercard=noone;
     }
     mmlegends.str=unlocktip
+    a11y_say_once("Locked. "+string(_cname)+". "+string(unlocktip),"roster_"+string(pf2.p2),30)
+} else {
+    a11y_say_once(string(_cname),"roster_"+string(pf2.p2),30)
 }
 lastp2=pf2.p2
 }

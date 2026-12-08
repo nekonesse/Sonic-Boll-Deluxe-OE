@@ -63,7 +63,7 @@ if (!instance_exists(bollgate)) with (player) {
             if (global.gamemode="classic" || global.gamemode="coop") {global.check=other.cid with (checkpoint) passed=0}
             other.passed=1
             coll=id
-            with (other) if (inview()) {sound("itemcheck") with other give_item(id,"checkpoint") alarm[3]=300 if (bonus) {if !prevpassed {open=1 with (other) doscore_p(2000,1) prevpassed=1}}}
+            with (other) if (inview()) {sound("itemcheck") a11y_say("Checkpoint",1) with other give_item(id,"checkpoint") alarm[3]=300 if (bonus) {if !prevpassed {open=1 with (other) doscore_p(2000,1) prevpassed=1}}}
         }
         if (global.wanna) save=1
     }
