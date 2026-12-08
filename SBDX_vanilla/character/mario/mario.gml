@@ -480,7 +480,7 @@ if (cbut) {
 			jumpspd=0
 			crouch=0
 			playsfx(name+"spinjump")
-			vsp=-(4.2+min(1,abs(hsp)/8))
+			vsp=-(3.7+0.6*(size==3)+min(1,abs(hsp)/8))
         }
         else if (!dive && (pound || spin || !crouch) && !_longjump && !onvine) {
 			instance_create(x,y,smoke)
