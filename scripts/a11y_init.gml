@@ -8,9 +8,9 @@ global.a11y_poll_t=0
 global.a11y_frame=0
 global.a11y_reader=""
 
-if (!file_exists("GMSTolkTalk.dll") || !file_exists("Tolk.dll")) exit
-
 var dll; dll="GMSTolkTalk.dll"
+if (!file_exists(dll)) dll=working_directory+"GMSTolkTalk.dll"
+
 global._a11y_poweron=external_define(dll,"TolkPowerOn",dll_cdecl,ty_real,0)
 global._a11y_poweroff=external_define(dll,"TolkPowerOff",dll_cdecl,ty_real,0)
 global._a11y_speak=external_define(dll,"TolkSpeak",dll_cdecl,ty_real,1,ty_string)
@@ -26,8 +26,8 @@ if (global._a11y_poweron) {
     external_call(global._a11y_fallback,0)
     external_call(global._a11y_try_sapi,0)
     external_call(global._a11y_prefer_sapi,0)
-    if (external_call(global._a11y_poweron)) {
-        global.a11y_ready=1
-        a11y_update(1)
-    }
+    external_call(global._a11y_poweron)
+    global.a11y_ready=1
+    a11y_update(1)
+    if (global.a11y_active) external_call(global._a11y_speak,"Accessibility ready")
 }

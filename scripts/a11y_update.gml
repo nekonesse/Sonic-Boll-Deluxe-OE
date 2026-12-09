@@ -18,4 +18,4 @@ external_call(global._a11y_poweron)
 global.a11y_reader=string(external_call(global._a11y_get_reader))
 
 // Auto mode only: speak when a screen reader is actually detected.
-global.a11y_active=(global.a11y_reader!="" && global.a11y_reader!="(null)" && global.a11y_reader!="0")
+global.a11y_active=(global.a11y_reader!="" && global.a11y_reader!="(null)" && global.a11y_reader!="0" && global.a11y_reader!="unknown")
