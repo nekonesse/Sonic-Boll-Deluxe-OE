@@ -86,159 +86,160 @@ e_timer+=1
 
 #define projectile
 if (event="create") {
-	last=32+((owner.size=2)*30)
-	maxlast=32+((owner.size=2)*30)
-	last2=128
-	friction=0.15
-	mask_index=spr_mask2x2
-	image_xscale=6
-	image_yscale=2
-	visible=1
-	side=!owner.downer
-	xsc=1
-	ysc=1
-	super_proj=owner.gun_loaded
-	owner.gun_loaded=0
-	if side hspeed=owner.xsc*((4 +(abs(owner.hsp)>=owner.maxspd)*2) +((owner.size=2)*3))
-	else vspeed=4+(2*super_proj)
-	
-	if super_proj && !side owner.vsp-=2
-	if super_proj && side speed*=2
+last=32+((owner.size=2)*30)
+maxlast=32+((owner.size=2)*30)
+last2=128
+friction=0.15
+mask_index=spr_mask2x2
+image_xscale=6
+image_yscale=2
+visible=1
+side=!owner.downer
+xsc=1
+ysc=1
+super_proj=owner.gun_loaded
+owner.gun_loaded=0
+if side hspeed=owner.xsc*((4 +(abs(owner.hsp)>=owner.maxspd)*2) +((owner.size=2)*3))
+else vspeed=4+(2*super_proj)
+
+if super_proj && !side owner.vsp-=2
+if super_proj && side speed*=2
 }
 if !super_proj{
-	if (event="step") {
-		if (expand) {
-			last2-=1
-			if (last2=0) {
-				instance_create(x,y,smoke)
-				trap.stankillontouch=0
-				with (enemy) if (trap=other.id) trap=noone
-				with (player) if (trap=other.id) trap=noone
-				instance_destroy()
-			}
-			if (last2<20) visible=((last2 mod 4)<2)
-			frame=2+global.frame8
-			xsc=1+1*!!trap
-			ysc=1+1*!!trap
-			trap.x=x
-			trap.y=y
-			if (!setkill_stanstan) {trap.stankillontouch=1 setkill_stanstan=1}
-			if (instance_place(x,y,collider) && owner.size!=2) speed=0
-		} else {
-			last-=1 
-			frame=3-max(0,floor((last/maxlast)*4))
-			if (last=0) {
-				instance_create(x,y,smoke)
-				instance_destroy()
-			}
-			if (last<10) visible=((last mod 4)<2)
-			xsc=esign(hspeed,xsc)
-			ysc=esign(-vspeed,ysc)
-			if (!stanflame) {
-			
-				if instance_place(x,y,collider)
-				if (instance_place(x,y,collider) && owner.size!=2) {x-=hspeed y-=vspeed speed=0}
-				if (gamemanager.status[owner.p2]=6 && y>40) {instance_create(x,y,smoke) instance_destroy()}
-			}
-		}
-		
-	coll=instance_place(x,y,collider)
-	if (coll) {
-		if (object_is_ancestor(coll.object_index,hittable)) {
-			if (coll.object_index=brick) brickc+=1 else brickc=4
-			hitblock(coll,owner,1,-1,0)
-		} else brickc=4
-	}
-		
-		coll=instance_place(x,y,player)
-		if coll{
-			if (!flag.passed[owner.p2] && !flag.passed[coll.p2] && !expand && !coll.trap && coll.id!=owner) {
-				expand=1
-				coll.trap=id
-				friction=0.25
-			}
-		}
-		
-		coll=instance_place(x,y,enemy)
-		if coll{
-			if (!expand && !coll.trap && coll.object_index!=piranha) {
-				expand=1
-				coll.trap=id
-				friction=0.25
-				trap=coll
-			} else if !expand && !coll.trap enemydie(coll,2)
-		}
-		
-		
-	}
-	if (event="draw") {
-		if (side) draw_sprite_part_ext(sheet,0,10+17*frame,104,16,16,round(x-8*xsc),round(y-8*ysc),xsc,ysc,$ffffff,1)
-			else draw_sprite_part_ext(sheet,0,10+17*frame,87,16,16,round(x-8*xsc),round(y-8*ysc),xsc,ysc,$ffffff,1)
-	}
+if (event="step") {
+if (expand) {
+last2-=1
+if (last2=0) {
+instance_create(x,y,smoke)
+trap.stankillontouch=0
+with (enemy) if (trap=other.id) trap=noone
+with (player) if (trap=other.id) trap=noone
+instance_destroy()
+}
+if (last2<20) visible=((last2 mod 4)<2)
+frame=2+global.frame8
+xsc=1+1*!!trap
+ysc=1+1*!!trap
+trap.x=x
+trap.y=y
+if (!setkill_stanstan) {trap.stankillontouch=1 setkill_stanstan=1}
+if (instance_place(x,y,collider) && owner.size!=2) speed=0
 } else {
-	if event="step"{
-	image_xscale=10
-	image_yscale=10
-	if !inview() instance_destroy()
-		coll=instance_place(x,y,collider)
-	if (coll) {
-		if (object_is_ancestor(coll.object_index,hittable)) {
-			if (coll.object_index=brick) brickc+=1 else brickc=4
-			hitblock(coll,owner,1,-1,0)
-		} else brickc=4
-		instance_create(x,y,kickpart)     
-		if (brickc=4 && owner.size!=2) {sound("itemblockbump") instance_destroy()}
-	}
+last-=1 
+frame=3-max(0,floor((last/maxlast)*4))
+if (last=0) {
+instance_create(x,y,smoke)
+instance_destroy()
+}
+if (last<10) visible=((last mod 4)<2)
+xsc=esign(hspeed,xsc)
+ysc=esign(-vspeed,ysc)
+if (!stanflame) {
 
-	coll=instance_place(x,y,enemy)
-	if (coll) {
-		if (coll.object_index!=beetle) {
-			yes=1
-			if (coll.object_index=shell) if (coll.type="beetle") yes=0
-			if (yes) {
-				global.coll=owner.id  
-				instance_create(x,y,kickpart)  
-				enemydie(coll,2)
-			}
-		}
-	}
+if instance_place(x,y,collider)
+if (instance_place(x,y,collider) && owner.size!=2) {x-=hspeed y-=vspeed speed=0}
+if (gamemanager.status[owner.p2]=6 && y>40) {instance_create(x,y,smoke) instance_destroy()}
+}
+}
 
-	coll=instance_place(x,y,bowserboss)
-	if (coll) {
-		if (!coll.flash) {
-			coll.hp-=1
-			coll.flash=64
-			coll.owner=owner
-			sound("enemybowserhurt")
-			instance_create(x,y,kickpart)
-		}
-	}
+coll=instance_place(x,y,collider)
+if (coll) {
+if (object_is_ancestor(coll.object_index,hittable)) {
+if (coll.object_index=brick) brickc+=1 else brickc=4
+hitblock(coll,owner,1,-1,0)
+} else brickc=4
+}
 
-	coll=instance_place(x,y,player)
-	if (coll) {
-		if (coll.id!=owner) if (!invincible(coll)) {    
-			if (!flag.passed[owner.p2] && !flag.passed[coll.p2] && !coll.flash && !coll.piped) { 
-				if (coll.name="knux" && coll.glide && sign(hspeed)=-sign(coll.hsp) && object_index!=powah_wave) {hspeed=abs(coll.hsp+1)*esign(coll.hsp,1) owner=coll.id with (owner) playsfx("knuxreflect") exit}                                                                   
-				if (coll.name="robo" && coll.lookup && coll.xsc=sign(hspeed)) {instance_create(x,y,kickpart) instance_destroy() exit}
-				with(coll) {fragplayer(other.owner) coll.hsp*=2 coll.hyperspeed=sign(hsp)*2}
-				
-			}
-			instance_create(x,y,kickpart) 
-		}
-	}
-		
-		if owner.size=2{
-		
-		
-		}
-	
-	
-	friction=0
-	}
-	if (event="draw") {
-		if (side) draw_sprite_part_ext(sheet,0,10+17*3,104,16,16,round(x-8*xsc),round(y-8*ysc),xsc,ysc,$ffffff,1)
-			else draw_sprite_part_ext(sheet,0,10+17*3,87,16,16,round(x-8*xsc),round(y-8*ysc),xsc,ysc,$ffffff,1)
-	}
+coll=instance_place(x,y,player)
+if coll{
+if (!flag.passed[owner.p2] && !flag.passed[coll.p2] && !expand && !coll.trap && coll.id!=owner) {
+expand=1
+coll.trap=id
+friction=0.25
+}
+}
+
+coll=instance_place(x,y,enemy)
+if coll{
+if (!expand && !coll.trap && coll.object_index!=piranha) {
+expand=1
+coll.trap=id
+if owner.size=2 friction=0.45
+else friction=0.25
+trap=coll
+} else if !expand && !coll.trap enemydie(coll,2)
+}
+
+
+}
+if (event="draw") {
+if (side) draw_sprite_part_ext(sheet,0,10+17*frame,104,16,16,round(x-8*xsc),round(y-8*ysc),xsc,ysc,$ffffff,1)
+else draw_sprite_part_ext(sheet,0,10+17*frame,87,16,16,round(x-8*xsc),round(y-8*ysc),xsc,ysc,$ffffff,1)
+}
+} else {
+if event="step"{
+image_xscale=10
+image_yscale=10
+if !inview() instance_destroy()
+coll=instance_place(x,y,collider)
+if (coll) {
+if (object_is_ancestor(coll.object_index,hittable)) {
+if (coll.object_index=brick) brickc+=1 else brickc=4
+hitblock(coll,owner,1,-1,0)
+} else brickc=4
+instance_create(x,y,kickpart)     
+if (brickc=4 && owner.size!=2) {sound("itemblockbump") instance_destroy()}
+}
+
+coll=instance_place(x,y,enemy)
+if (coll) {
+if (coll.object_index!=beetle) {
+yes=1
+if (coll.object_index=shell) if (coll.type="beetle") yes=0
+if (yes) {
+global.coll=owner.id  
+instance_create(x,y,kickpart)  
+enemydie(coll,2)
+}
+}
+}
+
+coll=instance_place(x,y,bowserboss)
+if (coll) {
+if (!coll.flash) {
+coll.hp-=1
+coll.flash=64
+coll.owner=owner
+sound("enemybowserhurt")
+instance_create(x,y,kickpart)
+}
+}
+
+coll=instance_place(x,y,player)
+if (coll) {
+if (coll.id!=owner) if (!invincible(coll)) {    
+if (!flag.passed[owner.p2] && !flag.passed[coll.p2] && !coll.flash && !coll.piped) { 
+if (coll.name="knux" && coll.glide && sign(hspeed)=-sign(coll.hsp) && object_index!=powah_wave) {hspeed=abs(coll.hsp+1)*esign(coll.hsp,1) owner=coll.id with (owner) playsfx("knuxreflect") exit}                                                                   
+if (coll.name="robo" && coll.lookup && coll.xsc=sign(hspeed)) {instance_create(x,y,kickpart) instance_destroy() exit}
+with(coll) {fragplayer(other.owner) coll.hsp*=2 coll.hyperspeed=sign(hsp)*2}
+
+}
+instance_create(x,y,kickpart) 
+}
+}
+
+if owner.size=2{
+
+
+}
+
+
+friction=0
+}
+if (event="draw") {
+if (side) draw_sprite_part_ext(sheet,0,10+17*3,104,16,16,round(x-8*xsc),round(y-8*ysc),xsc,ysc,$ffffff,1)
+else draw_sprite_part_ext(sheet,0,10+17*3,87,16,16,round(x-8*xsc),round(y-8*ysc),xsc,ysc,$ffffff,1)
+}
 
 
 }
