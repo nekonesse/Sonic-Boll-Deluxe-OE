@@ -215,7 +215,16 @@ applies_to=self
 */
 if (issign) {
     //texture_set_interpolation(1)
-    if (angle<90 || angle>270) draw_background_part_ext(global.master[biome],424,40,40,24,x+lengthdir_x(-20,angle),y-8,lengthdir_x(1,angle),1,$ffffff,1)
+    if (angle<90 || angle>270) {
+    with (player) {
+      if (name="bowser") {
+    draw_background_part_ext(global.master[biome],383,40,40,24,other.x+lengthdir_x(-20,other.angle),other.y-8,lengthdir_x(1,other.angle),1,$ffffff,1)
+    }
+    else{
+    draw_background_part_ext(global.master[biome],424,40,40,24,other.x+lengthdir_x(-20,other.angle),other.y-8,lengthdir_x(1,other.angle),1,$ffffff,1)
+    }
+    }
+    }
     else {
         rect(x+lengthdir_x(-20,angle+180),y-8,lengthdir_x(40,angle+180),24,0,1)
         if owner.usepalette scr_applyPaletteSegmented(global.shaderPaletteSwap,global.palettesprites[owner.p2*100],global.pal_1[owner.p2]+1,global.pal_2[owner.p2]+1,global.pal_3[owner.p2]+1,global.pal_4[owner.p2]+1,owner.size,owner.totpal+1)
