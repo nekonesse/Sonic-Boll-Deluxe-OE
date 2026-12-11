@@ -44,5 +44,14 @@ if (file_exists(global.tasfile)) {
     settings("checkres",1)
     settings("mems",global.s)
     if (global.gamemode="timeattack") {settings("ta_death",settings("ta_death")+1)}
+    
+    var i,ii;
+    i=0;
+    repeat(global.mplay) {
+        ii=string(i)
+        sureface_free("lightsurface_"+ii);
+        i+=1;
+    }
+    
     game_load(global.tasfile)
 }
