@@ -651,3 +651,4 @@
 	|custom_sprite_exists
 	|create_custom_object
 	|lemon_get_lemoninfo
+	|com_enemycoll
