@@ -2521,3 +2521,4 @@ has_starman
 bool
 cleanupassets
 com_carry
+com_enemycoll
