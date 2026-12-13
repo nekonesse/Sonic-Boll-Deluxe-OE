@@ -392,6 +392,7 @@ i=0;
 repeat(global.mplay) {
     ii=string(i)
     sureface_free("lightsurface_"+ii);
+    i+=1;
 }
 #define Draw_0
 /*"/*'/**//* YYD ACTION
