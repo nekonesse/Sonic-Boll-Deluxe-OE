@@ -1277,6 +1277,3 @@ if (type="door") {}
 if (type="side") {}
 if (type="up") {}
 if (type="down") {}   
-#define customhud
-draw_skintext(200,200,vsp)
-
