@@ -2,7 +2,7 @@
 stand,wait,lookup,pose,crouch,hurt,dead,walk,run,brake,jump,bonk,fall,runjump,swim,paddle,fire,push,balancing,climbing,flagslide,growing,piping,pipingup,sidepiping,doorenter,doorexit
 
 #define soundlist
-skid,swim,pound,stomp,smalljump,kick,fireball
+skid,swim,pound,stomp,smalljump,kick,fireball,weirdjump,weirdfall
 
 #define rosterswap
 mario
@@ -245,31 +245,31 @@ frspd=1
 keepframebetween=0
 showgrow = false;
 if (powerupfreeze) {
-	dontflash = true;
-	
-	if (powerupfreeze < 30) {
-		showoldsize = false;
-	} else {
-		showoldsize = true;
-	}
-	
-	if (powerupfreeze mod 10 >= 5) {
-		sprite="growing"
-	} else {
-		sprite="stand"
-	}
-	frspd=0
-	exit;
+dontflash = true;
+
+if (powerupfreeze < 30) {
+showoldsize = false;
 } else {
-	dontflash = false;
-	gk = 3;
-	showoldsize = false;
+showoldsize = true;
+}
+
+if (powerupfreeze mod 10 >= 5) {
+sprite="growing"
+} else {
+sprite="stand"
+}
+frspd=0
+exit;
+} else {
+dontflash = false;
+gk = 3;
+showoldsize = false;
 }
 
 if (grabflagpole) {
-	sprite="flagslide"
-	if yflagfake!=y {frspd=abs(y-yflagfake) yflagfake=y}
-	else if yflagfake=y && frspd!=0 {frspd=0}
+sprite="flagslide"
+if yflagfake!=y {frspd=abs(y-yflagfake) yflagfake=y}
+else if yflagfake=y && frspd!=0 {frspd=0}
 }
 else if (hurt) {sprite="hurt"}
 else if (dive) {sprite="dive"}
@@ -286,25 +286,25 @@ if (onvine)
 sprite="climbing" frspd=sign(left+right+up+down)
 }
 else if (fall=6) {sprite="stand"}
-else if (water || size=3) {sprite="swim" if (swim) sprite="paddle"}
+else if (water) {sprite="swim" if (swim) sprite="paddle"}
 else if (bonk) {sprite="bonk"} 
-else {sprite="jump" if (vsp>0) sprite="fall" if (!carry && runjump) sprite="runjump"}
+else {if size==3 {if (!carry && runjump) sprite="run" else sprite="walk"} else sprite="jump" if (vsp>0) if size==3 {if (!carry && runjump) sprite="runjump" else sprite="jump"} else sprite="fall" if (!carry && runjump && size!=3) sprite="runjump"}
 } else {
-	if (push!=0 && !carry) {sprite="push" frspd=1+abs(hsp/3)}
-	else if (braking && !carry) {sprite="brake" xsc=-brakedir}
-	else if (hsp=0) {
-	if (lookup) {sprite="lookup"}
-	else if (balancing) {sprite="balancing"}
-	else if (waittime>maxwait &&!carry) {sprite="wait"}
-	else if (posed) {sprite="pose"}
-	else {sprite="stand"}
-	} else {
-		if (abs(hsp+hyperspeed)>2.25 && !carry) {sprite="run"}
-		else {
-			sprite="walk"
-			frspd=median(0.5,1,0.3+abs(hsp/4))
-		}
-	}
+if (push!=0 && !carry) {sprite="push" frspd=1+abs(hsp/3)}
+else if (braking && !carry) {sprite="brake" xsc=-brakedir}
+else if (hsp=0) {
+if (lookup) {sprite="lookup"}
+else if (balancing) {sprite="balancing"}
+else if (waittime>maxwait &&!carry) {sprite="wait"}
+else if (posed) {sprite="pose"}
+else {sprite="stand"}
+} else {
+if (abs(hsp+hyperspeed)>2.25 && !carry) {sprite="run"}
+else {
+sprite="walk"
+frspd=median(0.5,1,0.3+abs(hsp/4))
+}
+}
 }
 if (carry) sprite=sprite+"carry"
 
@@ -319,9 +319,9 @@ if (powerupfreeze) && !(piped) {
     hsp = 0; vsp = 0;
     
     if (abut) && !(hurt) {
-    	jumpglitch = true;
+    jumpglitch = true;
     }
-	exit;
+exit;
 }
 
 tempbrick=0
@@ -366,7 +366,7 @@ if (h!=0 && !wallkick) {
     } else {
         if (!jump) {
             if (esign(hsp,xsc)!=h) {
-            	///SKIDDING DEACCEL
+            ///SKIDDING DEACCEL
                 if (abs(hsp)>0.5625 && !carry) {
                     braking=1
                     skidding=1
@@ -377,41 +377,41 @@ if (h!=0 && !wallkick) {
                 ///
                 if (abs(hsp)<0.5625 || carry && !spin) xsc=h
             } else if !(down) {
-            	///WALKING ACCEL
-            	if (run || runningtimer) {
-            		currentaccel = runaccel;
-            	} else {
-            		currentaccel = walkfriction;
-            	}
-            	
-            	if (abs(hsp) > 1.56) {
-					frick = runfriction;
-				} else {
-					frick = walkfriction;
-				}
-            	
-            	if (abs(hsp)) {
-            		runvar=inch(runvar,run,0.05)
-            	}
-            	
+            ///WALKING ACCEL
+            if (run || runningtimer) {
+            currentaccel = runaccel;
+            } else {
+            currentaccel = walkfriction;
+            }
+            
+            if (abs(hsp) > 1.56) {
+frick = runfriction;
+} else {
+frick = walkfriction;
+}
+            
+            if (abs(hsp)) {
+            runvar=inch(runvar,run,0.05)
+            }
+            
                 hsp+=currentaccel*h
                 xsc=h
                 braking=0
                 ///
             }
         } else {
-        	///MIDAIR ACCEL
+        ///MIDAIR ACCEL
             if (size==5) {
-            	hsp+=0.085*wf*h
+            hsp+=0.085*wf*h
             } else {
-            	var currentfric;
-            	currentfric = frick;
-            	if (hsp*xsc < 0) {
-            		//Mario gets pushed twice as fast when his speed goes lower than 0
-            		currentfric = frick*2;
-            	}
-            	
-            	hsp+=(currentfric*h)*wf
+            var currentfric;
+            currentfric = frick;
+            if (hsp*xsc < 0) {
+            //Mario gets pushed twice as fast when his speed goes lower than 0
+            currentfric = frick*2;
+            }
+            
+            hsp+=(currentfric*h)*wf
             }
             ///
         }
@@ -424,52 +424,53 @@ com_di()
 
 if !(akey) {
     if (canstopjump && jump && !sprung && !water && size!=3) {
-    	currentgravity = fallgravity[jumpindex];
+    currentgravity = fallgravity[jumpindex];
     }
-	canstopjump=0
-	luijump=0
+canstopjump=0
+luijump=0
 }
 
 if ((abut || jumpbufferdo || jumpglitch) && !springin) {
     if (!jump || water || fall=69 || grabflagpole || jumpglitch) {
-        if (water || size=3) {
-			if (!pound && !carry && !dive ){
-				vsp=-1.5-up*0.75 swim=24 crouch=0 playsfx(name+"swim") double=0
-				if (sprite="paddle") frame=0
-			}
-		}
+        if (water) {
+if (!pound && !carry && !dive ){
+vsp=-1.5-up*0.75 swim=24 crouch=0 playsfx(name+"swim") double=0
+if (sprite="paddle") frame=0
+}
+}
         else {
-        	if !(jumpglitch) || (size != 2) {
-				if (size==0 || size==5) jumpsnd=playsfx(name+"smalljump",0,1+(size==5)/3)
-		        else jumpsnd=playsfx(name+"jump",0,1)
-        	} else {
-        		jumpsnd=playsfx(name+"fireball",0,1)
-        	}
-        	
-        	if abs(hsp) >= 1.56 {
-        		jumpindex = 2;
-        	} else if (abs(hsp)) > 1 {
-        		jumpindex = 1;
-        	} else {
-        		jumpindex = 0;
-        	}
-        	
+        if !(jumpglitch) || (size != 2) {
+if (size==0 || size==5) jumpsnd=playsfx(name+"smalljump",0,1+(size==5)/3)
+        else if (size==3) jumpsnd=playsfx(name+"weirdjump",0,1)
+        else jumpsnd=playsfx(name+"jump",0,1)
+        } else {
+        jumpsnd=playsfx(name+"fireball",0,1)
+        }
+        
+        if abs(hsp) >= 1.56 {
+        jumpindex = 2;
+        } else if (abs(hsp)) > 1 {
+        jumpindex = 1;
+        } else {
+        jumpindex = 0;
+        }
+        
             currentgravity = jumpgravity[jumpindex];
             
-			vsp=jumpspeed[jumpindex]; 
-			
-			hellothisisajump=1
-		   if (water || size=3) vsp=-sqrt(sqr(vsp)*wf+2)
+vsp=jumpspeed[jumpindex]; 
+
+hellothisisajump=1
+   if (water) vsp=-sqrt(sqr(vsp)*wf+2)
         }
-		if !crouch {cancrouch=0} else {cancrouch=1}
+if !crouch {cancrouch=0} else {cancrouch=1}
         if (poundjump) {springsmoke(x,y+8) crouch=0}
-		bellyslide=0
+bellyslide=0
         jumptiming=0
         onvine=0
         jump=1
         jumpglitch=false
-         if (size==7) luijump=9
-		if (run && energy=maxe && abs(hsp+hyperspeed)>2.4) {runjump=1}
+         if (size==7 || size==3) luijump=9
+if (run && energy=maxe && abs(hsp+hyperspeed)>2.4) {runjump=1}
         fall=0
         dropkick=0
         braking=0
@@ -503,7 +504,13 @@ if ((abut || jumpbufferdo || jumpglitch) && !springin) {
     }
 }
 
+
 springin=0
+
+if size==3{
+if jump && !akey && !falled {vsp+=1.25 falled=1}
+if jump && vsp>=0 && !fallen {fallen=1 playsfx(name+"weirdfall")}
+}
 
 if (bbut) {
     if (size=2 && count_projectiles()<2 && !crouch && !dive) {
@@ -529,8 +536,8 @@ if (bbut) {
 
 if (bkey) {
     if (!jump) && (abs(hsp) != 0) {
-    	run=1;
-    	runningtimer = 10;
+    run=1;
+    runningtimer = 10;
     }
 } 
 
@@ -548,7 +555,7 @@ if (ckey) {
 
 //crouching
 if (down && !up) {
-	if (!braking) {
+if (!braking) {
         if (cancrouch && size>0 && size!=5) {
             crouch=1    
         }
@@ -558,10 +565,10 @@ if (down && !up) {
 } else {
     if (pound=-1) pound=0
     if !(jump) && (crouch) {
-    	if (collision(0,-12)) {
-    		y-=16;
-    	}
-    	crouch=0
+    if (collision(0,-12)) {
+    y-=16;
+    }
+    crouch=0
     }
     poundlok=0
 }
@@ -569,7 +576,7 @@ if (down && !up) {
 if !jump runjump=0
 
 if (bellyslide) && (round(hsp)==0) {
-	bellyslide=0
+bellyslide=0
 }
 
 if (size==5) mask_set(9,8)
@@ -582,47 +589,47 @@ else mask_set(12,24)
 if (piped || move_lock) exit
 
 if (powerupfreeze) {
-	is_intangible = true;
-	powerupfreeze -= 1;
+is_intangible = true;
+powerupfreeze -= 1;
 
     if (!__tempstore) {
         __temphsp = hsp; __tempvsp = vsp; __tempstore = 1;
     }
     hsp = 0; vsp = 0;
 
-	if !(powerupfreeze) {
-		is_intangible = false;
-		if (hurt) {
-			flash=1;
-			fk=0;
-			hurt=0;
-		}
-		hsp = __temphsp; vsp = __tempvsp; __tempstore = 0;
+if !(powerupfreeze) {
+is_intangible = false;
+if (hurt) {
+flash=1;
+fk=0;
+hurt=0;
+}
+hsp = __temphsp; vsp = __tempvsp; __tempstore = 0;
         currentgravity = fallgravity[jumpindex];
-	}
-	exit;
+}
+exit;
 }
 
 if (auto) {hsp=1}
 
 ///FRICTION
 if ((loose && !jump) || (down && !jump)) {
-	if (braking) xsc=brakedir
-	braking=0
-	
-	if !flight hsp=max(0,abs(hsp)-frick)*sign(hsp)
+if (braking) xsc=brakedir
+braking=0
+
+if !flight hsp=max(0,abs(hsp)-frick)*sign(hsp)
 }
 ///
 
 //RUNNING
 if (runningtimer) {
-	runningtimer=max(runningtimer-1,0);
+runningtimer=max(runningtimer-1,0);
 }
 
 if !(underwater()) {
-	maxspd=1.5+run
+maxspd=1.5+run
 } else {
-	maxspd=1;
+maxspd=1;
 }
 if (abs(hsp)>maxspd) hsp=maxspd*sign(hsp)
 ///
@@ -631,69 +638,69 @@ calcmoving()
 
 ///GRAVITY
 if (!dead && !grabflagpole) {
-	if fall!=69
-	player_horstep()
-	player_nslopforce()
-	
-	if (jump) {
-		if (water) vsp=min(1.5,vsp+0.04)
-		else if fall!=69 && !luijump {
-			vsp=min(4,vsp+currentgravity);
-			
-			if (vsp > 0.1) {
-				currentgravity = fallgravity[jumpindex];
-			} else if (sprung) {
-				currentgravity = jumpgravity[0];
-			}
-			
-			if size==5 && vsp>-0.75 vsp-=0.175
-		} 
-		
-		vine_climbing() 
-		
-		if (onvine) {
-			dive=0
-			pound=0
-			_longjump=0
-			crouch=0
-			spinjump=0
-		}
-		
-	
-		if (skidding) {soundstop(name+"skid") skidding=0}
-		braking=0
-		braking=max(0,braking-1)
-	
-		if (!fall && !spinjump) fall=1
-		if (pound=-1) pound=0
-		if (sprung && !fall) fall=1
-		if (fall=12) {vsp=6*wf hsp=0}
-		if !flight frame1flight=0
-	
-		push=0
-		rise=0 risec=0
-		var monitorcoll;
-		monitorcoll=collision(0,vsp)
-		if (monitorcoll.object_index=monitor && ((vsp > 0 && !antigrav) || (vsp < 0 && antigrav))) {
-	        vsp = jumpspeed[0];
-	        canstopjump = false;
-	        with(monitorcoll) {
-	            event_user(0);
-	        }
-	    }
-		
-		player_vertstep()
-	}
-	
-	if (osld<180 && osld>0 && !instance_place(x-16,y+4,ground)) dy=3
-	else if (osld>180 && osld<320 && !instance_place(x-16,y+4,ground)) dy=3
+if fall!=69
+player_horstep()
+player_nslopforce()
+
+if (jump) {
+if (water) vsp=min(1.5,vsp+0.04)
+else if fall!=69 && !luijump {
+vsp=min(4,vsp+currentgravity);
+
+if (vsp > 0.1) {
+currentgravity = fallgravity[jumpindex];
+} else if (sprung) {
+currentgravity = jumpgravity[0];
+}
+
+if size==5 && vsp>-0.75 vsp-=0.175
+} 
+
+vine_climbing() 
+
+if (onvine) {
+dive=0
+pound=0
+_longjump=0
+crouch=0
+spinjump=0
+}
+
+
+if (skidding) {soundstop(name+"skid") skidding=0}
+braking=0
+braking=max(0,braking-1)
+
+if (!fall && !spinjump) fall=1
+if (pound=-1) pound=0
+if (sprung && !fall) fall=1
+if (fall=12) {vsp=6*wf hsp=0}
+if !flight frame1flight=0
+
+push=0
+rise=0 risec=0
+var monitorcoll;
+monitorcoll=collision(0,vsp)
+if (monitorcoll.object_index=monitor && ((vsp > 0 && !antigrav) || (vsp < 0 && antigrav))) {
+        vsp = jumpspeed[0];
+        canstopjump = false;
+        with(monitorcoll) {
+            event_user(0);
+        }
+    }
+
+player_vertstep()
+}
+
+if (osld<180 && osld>0 && !instance_place(x-16,y+4,ground)) dy=3
+else if (osld>180 && osld<320 && !instance_place(x-16,y+4,ground)) dy=3
 }
 ///
 
 ///Falling off a ledge
 if (!collision(0,4)) {
-	jump=1
-	fall=1
+jump=1
+fall=1
 }
 
 com_finishmove()
@@ -1149,6 +1156,8 @@ kicked=0
 braking=0
 double=0
 flight=0
+fallen=0
+falled=0
 _longjump=0
 if spin{spin=0}
 
@@ -1175,28 +1184,28 @@ hang=0
 kicked=0
 
 if (pound) {
-	com_piping()
-	if (!poundcancel && !piped) {
+com_piping()
+if (!poundcancel && !piped) {
         playsfx(name+"stomp")         
         shoot(x-8,y+4,psmoke,-2,-1)
         shoot(x+8,y+4,psmoke,2,-1)    
     }
-	with (itembox) if (instance_place(x,y-max(4,other.vsp),other.id)) {
-		go=1    
-		event_user(0)
-		picked=0
-		other.stoppounding=!hit
-		other.jump=1
-		other.vsp=-0.1
-	}
-	with (crate) if (instance_place(x,y-max(4,other.vsp),other.id)) {
-		event_user(0)
-		other.stoppounding=1
-		other.jump=1
-		other.vsp=-0.1
-	}
-	if (stoppounding=1 && !down) {stoppounding=0}
-	if stoppounding=0 {pound=0}     
+with (itembox) if (instance_place(x,y-max(4,other.vsp),other.id)) {
+go=1    
+event_user(0)
+picked=0
+other.stoppounding=!hit
+other.jump=1
+other.vsp=-0.1
+}
+with (crate) if (instance_place(x,y-max(4,other.vsp),other.id)) {
+event_user(0)
+other.stoppounding=1
+other.jump=1
+other.vsp=-0.1
+}
+if (stoppounding=1 && !down) {stoppounding=0}
+if stoppounding=0 {pound=0}     
 }
 
 #define sprung
@@ -1268,3 +1277,6 @@ if (type="door") {}
 if (type="side") {}
 if (type="up") {}
 if (type="down") {}   
+#define customhud
+draw_skintext(200,200,vsp)
+
