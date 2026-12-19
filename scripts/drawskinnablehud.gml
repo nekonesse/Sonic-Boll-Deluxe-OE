@@ -12,9 +12,8 @@ d3d_transform_add_translation(hoffx,hoffy,0)
 
 draw_sprite_ext(hudspr,0,200-hudw,0,1,1,0,c_white,hud_alpha[view_current])
 
-
 spr=p.sheets[global.reroutedsizes[p.p2,p.size]]
-if global.singlesheet[slot] spr=p.sheets[0]
+if global.singlesheet[slot] || (p.size=5 && !(p.minisheet)) spr=p.sheets[0]
 
 emblem_sheetx=p.emblem_sheetx
 emblem_sheety=p.emblem_sheety

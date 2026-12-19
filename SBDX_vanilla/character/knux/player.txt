@@ -38,6 +38,8 @@ spindash dust graphic y=99
 spindash dust frames=8
 spindash dust speed=1
 
+size reroute mini=basic
+
 stand frames=3
 wait frames=4
 lookup frames=4

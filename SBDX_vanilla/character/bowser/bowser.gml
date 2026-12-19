@@ -22,6 +22,10 @@ Hold [b] while firing to control your fire
 
 
 #define effectsfront
+//draw_skintext(floor(x)-string_length(string(hsp))*4,floor(y)-40,turned)
+//if (xsc>0) draw_skintext(floor(x)-string_length(string(hsp))*4,floor(y)-32,abs(turned-1)*3)
+//else if (xsc<0) draw_skintext(floor(x)-string_length(string(hsp))*4,floor(y)-32,abs(turned+1)*3)
+
 /*
 draw_skintext(floor(x)-string_length(string(hsp))*4,floor(y)-48,push)
 draw_skintext(floor(x)-string_length(string(hsp))*4,floor(y)-40,turned)     draw_skintext(floor(x)-(string_length(string(hsp))*4)+40,floor(y)-40,turning) 
@@ -615,10 +619,15 @@ else if ((fired || controlfire) && !spin) {
 	else if (landanim && !spin) {sprite="land"}
     else if (rise!=0) {sprite="crouch"}
     //oldspr isnt used in charms anymore? i dont see it in knux or mecha
-    else if (abs(turned)!=1) {sprite="turn" frspd=0 /*oldspr="turn"*/ 
-	//if (xsc>0) frame=((turned-1)/-2)*frn
-	//else if (xsc<0) frame=((turned+1)/2)*frn
-	frame=(abs(turned)<0.33)}
+    else if (abs(turned)!=1) {
+		if (turned=0 || turning=0) prevent_spr_reset=1 
+		sprite="turn" frspd=0 
+		
+		if frn<3 frame=(abs(turned)<0.33) else {
+				if (xsc>0) frame=abs(turned-1)*frn
+				else if (xsc<0) frame=abs(turned+1)*frn
+		}
+	}
     else if (crouch) {
         if (spindash) {sprite="shell"}
         else {sprite="crouch" if (oldspr="firedcrouch") prevent_spr_reset=1 /*frame=min(1,frame+0.125)*/}
@@ -928,6 +937,11 @@ if (down && !up) {
                 if (!controlfire) {
                     /*if (right || left) {spin=1 if (spinplus) {hsp=maxspd*xsc} else {hsp=xsc*3} playsfx("bowserspin")} else*/ 
 					{spin=0 crouch=1 playsfx("bowserduck")}
+					if (turning=0 || turned=0) {
+					xsc=esign(right-left,xsc)
+					turning=xsc
+					turned=turning
+					}	
                 }
             }
         /*}*/ /*else if (!spin && !crouch && !controlfire) { //or spin if you are
@@ -1309,6 +1323,7 @@ hurtanim=max(0,hurtanim-1)
 swim=max(0,swim-1)
 landanim=max(0,landanim-1)
 superlandanim=max(0,superlandanim-1)
+if (superlandanim-1=0 && !down) {turning=0 turned=0}
 if (hsp=0 || (abs(hsp)<2)) spinplus=0
 
 if (spinplus>0) spinplus-=0.02

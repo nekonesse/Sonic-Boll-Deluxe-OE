@@ -34,6 +34,8 @@ reroute triplejumpfall=triple
 reroute swim=fall
 reroute paddle=jump
 
+size reroute mini=basic
+
 stand frames=1,3,1,1,1
 wait frames=15
 wait frametimes=1,6,1,2,1,1,1,2,4,2,1,1,1,2,4

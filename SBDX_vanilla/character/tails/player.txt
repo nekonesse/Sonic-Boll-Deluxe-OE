@@ -29,6 +29,8 @@ defaultspray 4=5
 
 custom sprite list=stand,wait,lookup,pose,crouch,knock,dead,walk,run,flyfast,brake,spring,airwalk,jump,bonk,ball,spindash,push,hang,fire,flyup,fly,flydown,flytired,swim,climbing,flagslide,tailspin,tailidle,grind,piping,pipingup,sidepiping,doorenter,doorexit
 
+size reroute mini=basic
+
 stand frames=3
 wait frames=14
 lookup frames=4

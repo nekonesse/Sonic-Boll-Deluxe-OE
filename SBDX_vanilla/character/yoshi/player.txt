@@ -50,6 +50,8 @@ defaultspray 4=6
 custom sprite list=stand,wait,lookup,pose,crouch,knock,dead,deadland,walk,run,brake,jump,bonk,fall,tongue,tongueup,tongueharmed,tongueupharmed,swallow,standhold,lookuphold,crouchhold,walkhold,runhold,brakehold,jumphold,bonkhold,fallhold,pound,fire,flutter,swim,paddle,grind,piping,pipingup,sidepiping,doorenter,doorexit,climbing,flagslide,standaim,walkaim,runaim,brakeaim,jumpaim,bonkaim,fallaim,standholdaim,walkholdaim,runholdaim,brakeholdaim,jumpholdaim,bonkholdaim,fallholdaim
 reroute spit=tongue
 
+size reroute mini=basic
+
 
 reroute battlewin=pose
 reroute battlemid=stand

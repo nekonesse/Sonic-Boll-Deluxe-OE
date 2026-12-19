@@ -31,6 +31,8 @@ fire duration=12
 
 max sizes=7
 
+size reroute mini=basic
+
 stand frames=3
 wait frames=11
 lookup frames=2

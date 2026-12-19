@@ -57,6 +57,8 @@ hammer rotate offset y7=-4
 hammer rotate offset x5=-10
 hammer rotate offset y5=-1
 
+size reroute mini=basic
+
 stand frames=3
 stand loop=1
 stand speed=0.1

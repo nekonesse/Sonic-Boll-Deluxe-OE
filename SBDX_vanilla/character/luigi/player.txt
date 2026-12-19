@@ -30,6 +30,8 @@ size reroute fire=big
 
 custom sprite list=stand,wait,lookup,pose,crouch,crouchwalk,hurt,dead,walk,run,brake,jump,bonk,fall,scuttle,longjump,runjump,doublejump,doublejumpbonk,doublejumpfall,wallslide,groundpound,poundfall,standcarry,lookupcarry,crouchcarry,walkcarry,jumpcarry,bonkcarry,fallcarry,scuttlecarry,longjumpcarry,doublejumpcarry,throw,airthrow,roll,slide,swim,paddle,swimcarry,spinjump,fire,push,balancing,tspin,galspinfall,capeflight,climbing,flagslide,grind,piping,pipingup,sidepiping,doorenter,doorexit
 
+size reroute mini=basic
+
 stand frames=3
 wait frames=18
 lookup frames=4

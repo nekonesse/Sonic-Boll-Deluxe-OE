@@ -24,6 +24,8 @@ reroute fallfired=jumpfired
 reroute bouncefall=bounce
 reroute bouncefallfired=bouncefired
 
+size reroute mini=basic
+
 stand frames=8
 wait frames=3
 lookup frames=1

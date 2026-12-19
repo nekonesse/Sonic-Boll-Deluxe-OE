@@ -64,6 +64,11 @@ reroute sidepiping=walk
 reroute doorenter=stand
 reroute doorexit=stand
 
+reroute battlewin=jump
+reroute battlemid=stand
+reroute battlelose=crouch
+reroute battledead=dead
+
 stand frames=1
 wait frames=1
 lookup frames=4

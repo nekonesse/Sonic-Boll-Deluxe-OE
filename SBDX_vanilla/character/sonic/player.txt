@@ -49,6 +49,8 @@ spindash dust graphic y=105
 spindash dust frames=8
 spindash dust speed=1
 
+size reroute mini=basic
+
 stand frames=3
 stand loop=1
 stand speed=0.2

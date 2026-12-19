@@ -124,6 +124,7 @@ if (what="more" || what="all") {
         case "big": global.reroutedsizes[slot,4]=1 break;
         default: global.reroutedsizes[slot,4]=4 break;
     }
+
     //Mini already has use mini, so die.
     global.reroutedsizes[slot,5]=5    
     
