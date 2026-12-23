@@ -571,14 +571,14 @@ vsp=1.5*sign(down-up)
         }
     }
     else if (!jump ||fall=69 || grabflagpole) {
-	    brakingmach=0
+    brakingmach=0
         jumpsnd=playsfx(name+"jump",0,1+(size==5)/3)
         vsp=-(4.7-crouch+min(1,abs(hsp)/8))
         jump=1
         if (size==7) luijump=9
         fall=0
-		onvine=0
-		grabflagpole=0
+onvine=0
+grabflagpole=0
         latchedtoflagpole=0
         braking=0
         canstopjump=1
@@ -615,7 +615,7 @@ if (bbut && !brakingmach && !carry) {
     } else if crouch && !fired && !pound && size=2{
         //fired=26
         fired=firelength
-		if (sprite="fire") frame=0
+if (sprite="fire") frame=0
         my_flamesfx=playsfx(name+"fire",1)
     } else if !fired && count_projectiles() < 2 && size=6{
         p2 = 10;
@@ -638,7 +638,7 @@ if bash && flybash && jump && !swim { flytimer+=1 if flytimer<60 vsp=0.01   }
 if !bash && fired>1 && fired<10 && crouch && !pound && size=2 {
     //fired=26
     fired=firelength
-	if (sprite="fire") frame=0
+if (sprite="fire") frame=0
     with fire_projectile(x,y) {type="fire"}
 } else if !crouch || !size=2 {fired=0 stopsfx(my_flamesfx)}
 } else {flytimer=60 stopsfx(my_flamesfx)}
@@ -673,26 +673,26 @@ if (down && !up && !water) {
     if (jump) {
         if (fall!=6 && !pound && !poundlok && !pounded && !stunlok && fall!=69 && !grabbedflagpole) {
             pound=15
-			nocratebounce=1
+nocratebounce=1
             if (water) seqcount=1
             slipnslide=0
             bash=0
-			machrun=0
-			machbash=0
+machrun=0
+machbash=0
         }
     } else if (!braking && !buttslide && !slipnslide) {
         if (slobal!=0) {
             slipnslide=1
             bash=0
-			machrun=0
-			machbash=0
+machrun=0
+machbash=0
             grip=30
             slipxsc=sign(slobal)
         } else {
             crouch=1
-			machrun=0
-			machbash=0
-		if !fired && bkey
+machrun=0
+machbash=0
+if !fired && bkey
             if (bash) {hsp=3.5*xsc buttslide=1 bash=0}
         }
     com_piping()
@@ -711,7 +711,7 @@ crouch=0
 
 
 if (size==5) mask_set(9,8)
-else if (size=0 || crouch || pound || spin || dropkick || slipnslide || buttslide) mask_set(12,12)
+else if (size=0 || crouch || pound || spin || dropkick || slipnslide || buttslide || water) mask_set(12,12)
 else if (jump) mask_set(12,26)
 else mask_set(12,24)
 
