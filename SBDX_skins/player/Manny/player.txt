@@ -1,0 +1,142 @@
+[bowser]
+name=Manny
+
+icon speed=6
+icon loop=yes
+animation speed=1.0
+center x=26
+center y=49
+box width=62
+box height=74
+shield offset=-10
+pole center offset=8
+time until wait=0
+fire duration=44
+victory duration=9999
+skin offset=140
+marker offset=42
+use ypos=false
+
+use paletting=false
+defaultspray 1=0
+defaultspray 2=0
+defaultspray 3=0
+defaultspray 4=0
+
+size reroute big=basic
+size reroute fire=basic
+size reroute feather=basic
+size reroute mini=basic
+size reroute beet=basic
+size reroute lui=basic
+
+custom sprite list=stand,lookup,crouch,knock,turn,pose,dead,jumpstart,bomb,shellglide,walk,jump,fall,fired,firedjump,shell,land,superjump,superfall,throw
+
+connect lookup=true
+connect crouch=true
+connect knock=true
+connect turn=true
+connect jumpstart=true
+connect bomb=true
+connect shellglide=true
+connect jump=true
+connect fall=true
+connect firedjump=true
+connect shell=true
+connect land=true
+connect superfall=true
+connect throw=true
+
+reroute wait=stand
+reroute bonk=fall
+reroute firedcrouch=fired
+reroute throwjump=throw
+reroute bombjump=bomb
+reroute bombfall=bomb
+reroute superland=land
+reroute climbing=walk
+reroute flagslide=jump
+reroute swim=fall
+reroute paddle=jump
+reroute shelljump=shell
+reroute piping=stand
+reroute pipingup=stand
+reroute sidepiping=walk
+reroute doorenter=stand
+reroute doorexit=stand
+reroute superjumpcharge=jumpstart
+
+stand frames=4
+lookup frames=2
+crouch frames=2
+knock frames=1
+turn frames=2
+pose frames=11
+dead frames=4
+jumpstart frames=1
+bomb frames=1
+shellglide frames=5
+walk frames=8
+jump frames=1
+fall frames=2
+fired frames=4
+firedjump frames=4
+shell frames=1
+land frames=2
+superjump frames=1
+superfall frames=2
+throw frames=4
+
+lookup loop=2
+crouch loop=2
+pose loop=11
+dead loop=4
+shellglide loop=2
+fall loop=2
+fired loop=4
+firedjump loop=4
+land loop=2
+superfall loop=2
+throw loop=4
+
+pose offset x=0
+
+stand speed=0.2
+lookup speed=0.2
+crouch speed=0.2
+dead speed=0.15
+jump speed=0.2
+fall speed=0.2
+walk speed=0.2
+throw speed=0.1
+fired speed=0.2
+firedjump speed=0.2
+pose speed=0.2
+shellglide speed=0.2
+superfall speed=0.2
+climbing speed=0.2
+land speed=0.1
+
+stand frametimes=1,1,1
+walk frametimes=1,1,1,1,1,1,1,1
+jump frametimes=1,1
+fall frametimes=1,1,1
+shellglide frametimes=1,1,1,1,1
+
+
+boll top=#aaaaaa
+boll mid=#000000
+boll bot=#808080
+
+[lang]
+winspecial=Manny got a Chaos Emerald
+allspecial=Manny got all Chaos Emeralds
+princess=our Princess
+savetext1=Peace is Paved
+savetext2=With Kingdom Saved
+savetext3=Hurrah to Manny
+savetext4=Our Only Hero
+savetext5=This Ends Your Trip
+savetext6=Of a Long Friendship
+credits=
+

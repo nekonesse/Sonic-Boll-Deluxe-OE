@@ -25,6 +25,7 @@ pole center offset=8
 minisheet=false
 
 use paletting=true
+total palettes=1
 defaultspray 1=0
 defaultspray 2=0
 defaultspray 3=0

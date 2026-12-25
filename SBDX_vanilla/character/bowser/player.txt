@@ -90,7 +90,7 @@ pose offset x=1
 
 stand speed=0.2
 wait speed=0.2
-dead speed=0.35
+dead speed=0.05
 jump speed=0.2
 fall speed=0.2
 walk speed=0.4

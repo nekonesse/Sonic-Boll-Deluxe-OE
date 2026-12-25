@@ -3,7 +3,7 @@ stand,wait,lookup,pose,crouch,knock,dead,walk,turn,jumpstart,jump,bonk,fall,fire
 
 
 #define soundlist
-duck,swim,fire,spin,stomp,taunt,superjump1,superjump2,hammer
+duck,swim,fire,spin,stomp,taunt,superjump1,superjump2,hammer,glide
 
 
 #define movelist
@@ -620,7 +620,7 @@ else if ((fired || controlfire) && !spin) {
     else if (rise!=0) {sprite="crouch"}
     //oldspr isnt used in charms anymore? i dont see it in knux or mecha
     else if (abs(turned)!=1) {
-		if (turned=0 || turning=0) prevent_spr_reset=1 
+		prevent_spr_reset=1 
 		sprite="turn" frspd=0 
 		
 		if frn<3 frame=(abs(turned)<0.33) else {
@@ -738,7 +738,7 @@ fall=1
                 fall=0
                 jumpedoutspin=0
 glideanim=1
-                playsfx("bowserspin")
+                playsfx("bowserglide")
             }
             jumpbuffer=4*!jumpbufferdo //jump buffering
         }
@@ -1806,7 +1806,8 @@ alarm1=180
 gravity=0.075
 sprite="dead"
 frame=0
-//frspd=1
+frspd=1
+fr=0
 alpha=1
 
 owner.energy=0
@@ -1821,6 +1822,7 @@ owner=owner.id
 size=owner.size
 xsc=owner.xsc
 ysc=owner.ysc
+frn=owner.frn
 //vspeed=-3.5 gravity=0.1
 
 if (size=5) {mxsc=0.5 mysc=0.5} else {mxsc=1 mysc=1}

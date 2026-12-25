@@ -20,6 +20,7 @@ time until wait=200
 pipe squish=20
 mario death=false
 death animation=false
+mini sheet=true
 
 
 custom sprite list=stand,wait,lookup,pose,walk,jump,bonk,fall,wall,dash,bow,stand2,wait2,lookup2,pose2,walk2,jump2,bonk2,fall2,wall2,dash2,bow2,standcarry,walkcarry,jumpcarry,fallcarry,bonkcarry,dashcarry,flagslide,climbing,grind,run,spin,piping,pipingup,sidepiping,doorenter,doorexit

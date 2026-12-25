@@ -1,0 +1,135 @@
+[mario]
+name=Mario
+
+icon speed=3
+icon loop=yes
+animation speed=1.0
+
+multiple box sizes=true
+
+center x=23,33,33,33,33,14,33,33
+center y=12,27,27,27,27,2,27,27
+
+box width=33,49,49,49,49,18,49,49
+box height=28,45,45,45,45,17,45,45
+
+pole center offset=3
+
+carry offset x=-1
+carry offset y=-1
+bubble offset small x=6
+bubble offset small y=4
+bubble offset x=6
+bubble offset y=2
+fire duration=8
+victory duration=200
+time until wait=0
+pipe squish=20
+mini sheet=true
+
+use paletting=false
+defaultspray 1=0
+defaultspray 2=0
+defaultspray 3=0
+defaultspray 4=0
+
+sheet splits=0
+sheet split size=0
+
+fireball graphic x=10
+fireball graphic y=87
+
+size reroute fire=big
+size reroute beet=big
+size reroute lui=big
+
+custom sprite list=stand,lookup,crouch,pose,knock,brake,slide,throw,dead,fire,bellyslide,walk,run,spin,wallslide,jump,fall,doublejump,pound,spinjump,push,runjump,swim,paddle,dive,capeflight,climbing,flagslide
+
+connect lookup=true
+connect crouch=true
+connect knock=true
+connect brake=true
+connect slide=true
+connect throw=true
+connect fire=true
+connect bellyslide=true
+connect spin=true
+connect wallslide=true
+connect fall=true
+connect pound=true
+connect push=true
+connect runjump=true
+connect paddle=true
+connect dive=true
+connect capeflight=true
+connect climbing=true
+connect flagslide=true
+
+reroute hurt=knock
+reroute bonk=fall
+reroute brickbonk=fall
+reroute longjump=runjump
+reroute sideflip=spin
+reroute doublejumpbonk=doublejump
+reroute doublejumpfall=doublejump
+reroute groundpound=pound
+reroute poundfall=pound
+reroute standcarry=stand
+reroute lookupcarry=lookup
+reroute crouchcarry=crouch
+reroute walkcarry=walk
+reroute jumpcarry=jump
+reroute bonkcarry=fall
+reroute fallcarry=fall
+reroute doublejumpcarry=doublejump
+reroute airthrow=throw
+reroute roll=spin
+reroute swimcarry=swim
+reroute balancing=stand
+reroute grind=stand
+reroute piping=stand
+reroute pipingup=stand
+reroute sidepiping=walk
+reroute doorenter=stand
+reroute doorexit=stand
+
+stand frames=16,16,16,16,16,6,16,16
+lookup frames=1
+crouch frames=2
+pose frames=14
+knock frames=1
+brake frames=1
+slide frames=1
+throw frames=2
+dead frames=12
+fire frames=1,6,6,6,6,1,6,6
+bellyslide frames=1
+walk frames=19,18,18,18,18,4,18,18
+run frames=10,10,10,10,10,4,10,10
+spin frames=8
+wallslide frames=1
+jump frames=9
+fall frames=10
+doublejump frames=9
+pound frames=10
+spinjump frames=8
+push frames=10,10,10,10,10,4,10,10
+runjump frames=1
+swim frames=2
+paddle frames=3
+dive frames=3
+capeflight frames=5
+climbing frames=2
+flagslide frames=4
+
+crouch loop=2
+pose loop=14
+throw loop=2
+dead loop=12
+jump loop=9
+fall loop=10
+doublejump loop=9
+pound loop=10
+dive loop=3
+
+frametimes run=0.5,0.5,0.5,0.5,1,1,1,1,1,1
