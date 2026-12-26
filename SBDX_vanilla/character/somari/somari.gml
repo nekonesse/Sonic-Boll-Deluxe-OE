@@ -568,34 +568,34 @@ if (down && !up && fall!=66) {
     if (!jump && !braking && !spin) {
         if (abs(hsp)<0.25) {
             crouch=1
-if (slobal!=0) {
-slipnslide=1
-hsp+=slobal/12
-hsp+=slobal/16
-                hyperspeed=median(-3,hyperspeed+slobal/16,3)
-}
-        } else if (!spin && !crouch && !slipnslide) {
+			/*if (slobal!=0) {
+				slipnslide=1
+				hsp+=slobal/12
+				hsp+=slobal/16
+            	hyperspeed=median(-3,hyperspeed+slobal/16,3)
+			}*/
+    	} else if (!spin && !crouch && !slipnslide) {
             spin=1
             playsfx(name+"spin")
-        } else if slipnslide{
-slipnslide=1
-hsp+=slobal/12
-hsp+=slobal/16
-        hyperspeed=median(-3,hyperspeed+slobal/16,3)
-}
+        }/* else if slipnslide{
+			slipnslide=1
+			hsp+=slobal/12
+			hsp+=slobal/16
+    	    hyperspeed=median(-3,hyperspeed+slobal/16,3)
+		}*/
     } else if (!pound && !poundlok && jump && fall!=69) {
-pound=1
-if (water) seqcount=1
-spinjump=0
-playsfx("somaripound")
-}
-poundlok=1
-com_piping()
+		pound=1
+		if (water) seqcount=1
+		spinjump=0
+		playsfx("somaripound")
+	}
+	poundlok=1
+	com_piping()
 } else {
-if (pound=-1) {pound=0 mariojump=1}
-crouch=0
-slipnslide=0
-poundlok=0
+	if (pound=-1) {pound=0 mariojump=1}
+	crouch=0
+	slipnslide=0
+	poundlok=0
 }
 
 if size==5 mask_set(9,8)
@@ -759,7 +759,7 @@ if (!jump) {
     //ledge hang animation detection
     if ((sprite="stand" && hsp=0) || hang) {
         image_xscale=1/6
-        hang=(!instance_place(x,y+4,collider) && instance_place(x-7*xsc,y+4,collider))
+        hang=(!instance_place(x,y+8,collider) && instance_place(x-7*xsc,y+4,collider))
         image_xscale=1
     } else hang=0
 
