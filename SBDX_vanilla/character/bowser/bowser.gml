@@ -490,7 +490,9 @@ enemyexplode(coll.id,2)
         if !created {
             //breakflag=1
             frame=0
+			frame2=0
             frc=0
+			frc2=0
             frade=0
             timer0=150
             visible=1
@@ -503,6 +505,7 @@ enemyexplode(coll.id,2)
 
         timer0-=1 if (timer0=0) {if (!fade) fade=1}
         frc+=1 if (frc=4) {frc=0 frame=!frame}
+		frc2+=1 if (frc2=8) {frc2=0 frame2=!frame2}
 
         if (fade) {
             fade+=1
@@ -566,7 +569,7 @@ if (coll.object_index=shell) {
         }
     }
     if (event="draw") {
-        draw_sprite_part_ext(owner.sheets[0],0,10+32*frame,107,31,16,round(x-16*xsc),round(y-8),xsc,1,$ffffff,1)
+        draw_sprite_part_ext(owner.sheets[0],0,10+32*frame+32*frame2,107,31,16,round(x-16*xsc),round(y-8),xsc,1,$ffffff,1)
 //draw_skintext(floor(x),floor(y)-24,owner.id)
 }
 }
@@ -702,7 +705,7 @@ if (h!=0) {
                     }
                 } else {
                     hsp+=(0.06+0.1*(insted=1))*wf*h
-                    //xsc=h
+                    //if (water) xsc=h
     collwin=instance_place(x+hsp,0,goalblock)
     if collwin {hsp=0 fallsprite="dash" collwin.owner=id with collwin{ event_user(4)}}
                 }
@@ -1381,6 +1384,7 @@ if (fall=69) {
     }
 }
 
+if fall=69 && insted insted=0
 if (jump && size==7 && global.fastframe4 != ff4prev) {ff4prev = global.fastframe4 with instance_create(x, y, afterimagenoblend) {event_user(0) alphadecay=1 alarm[0] = 24 maxalarm = 24 maxalpha=0.8}}
 
 jeezus=(((boost && vsp<4)||(size==5 && !down && abs(hsp)>2.8)) && !water)
@@ -1697,6 +1701,8 @@ coll=collision(hitside,0)
 if ((coll.object_index!=brick || coll.object_index!=crackedblock || coll.object_index!=monitor || coll.object_index!=monamie || coll.object_index!=monitordead || coll.object_index!=crate) && (spin || jumpedoutspin)) {
 	instance_create(x+14,y+4,kickpart) 
 	xsc*=-1
+	turning=xsc
+        turned=turning
 	if (abs(hsp)<3) {hsp=3*xsc} else {hsp*=-1} 
 	skiphsp=1
 	sound("itemblockbump") exit
@@ -1758,7 +1764,7 @@ if (pound) {
         other.vsp=-0.1
     } 
     if (stoppounding=1 && !down) {stoppounding=0}
-    if stoppounding=0 {pound=0} 
+    if stoppounding=0 {if size!=5 {with (mydamager) {event="create" event_user(p2)} playsfx(name+"stomp") screenshake(x,4) stomp=1 stomp=0 stamped=1 superlandanim=16} pound=0} 
 
     
     if (!poundcancel && !piped) {
